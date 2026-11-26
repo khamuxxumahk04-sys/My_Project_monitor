@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="لوحة تحكم ثلاثية اللغات (عربي/إنجليزي/اردو) لتتبع مشاريع بدر العبدلاوي (شخمان) البرمجية والأتمتة — مؤشرات، رسوم بيانية، وإدارة كاملة للمشاريع محلياً.">
+    <meta name="theme-color" content="#060d1f">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060d1f'/%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 5 5 10l11 5 11-5-11-5z'/%3E%3Cpath d='m5 16 11 5 11-5'/%3E%3Cpath d='m5 22 11 5 11-5'/%3E%3C/g%3E%3C/svg%3E">
+    <title id="pageTitle">لوحة تحكم المشاريع | بدر (شخمان)</title>
+    <!-- تحميل خطوط Cairo و Noto Nastaliq Urdu و Inter و JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- تحميل Chart.js للرسوم البيانية -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // حماية إعدادات Tailwind في حال تعذر تحميل المكتبة (اتصال ضعيف)
+        if (window.tailwind) tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Inter', 'Noto Nastaliq Urdu', 'sans-serif'],
+                        urdu: ['Noto Nastaliq Urdu', 'Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060d1f',
+                            900: '#0b1633',
+                            850: '#102047',
+                        },
+                        roseDark: {
+                            950: '#2a0818',
+                            900: '#5c1638',
+                            800: '#8b2252',
+                            500: '#d44d84',
+                            300: '#f48fb1',
+                        },
+                        goldBlack: {
+                            950: '#09090b',
+                            900: '#121216',
+                            800: '#1c1917',
+                        },
+                        gold: {
+                            400: '#f3d27a',
+                            500: '#d4af37',
+                            600: '#b48e24',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #060d1f;
+            background-image:
+                radial-gradient(at 8% 5%, rgba(11, 22, 51, 0.95) 0px, transparent 55%),
+                radial-gradient(at 92% 10%, rgba(92, 22, 56, 0.36) 0px, transparent 52%),
+                radial-gradient(at 50% 95%, rgba(212, 175, 55, 0.12) 0px, transparent 55%),
+                linear-gradient(180deg, #060d1f 0%, #09090b 100%);
+            background-attachment: fixed;
+            color: #f8fafc;
+        }
+        body.lang-ur {
+            font-family: 'Noto Nastaliq Urdu', 'Cairo', sans-serif;
+            line-height: 1.95;
+        }
+        body.lang-en {
+            font-family: 'Inter', 'Cairo', sans-serif;
+        }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(11, 22, 51, 0.78), rgba(18, 18, 22, 0.86));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            box-shadow: 0 10px 34px 0 rgba(0, 0, 0, 0.48);
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 77, 132, 0.45);
+            box-shadow: 0 12px 36px -4px rgba(139, 34, 82, 0.25), 0 0 0 1px rgba(212, 175, 55, 0.22);
+        }
+        .gold-border-accent {
+            border-color: rgba(212, 175, 55, 0.35);
+        }
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #5c1638;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+        /* تخصيص شريط السحب لنسبة الإنجاز */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(18, 18, 22, 0.95);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -5px;
+            background: linear-gradient(135deg, #f3d27a, #d44d84);
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            border: 2px solid #09090b;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.65);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-roseDark-800/60 selection:text-gold-400">
+
+    <noscript>
+        <div style="background:#5c1638;color:#f8fafc;padding:12px 16px;text-align:center;font-size:14px;">
+            هذه اللوحة تتطلب تفعيل JavaScript في المتصفح • This dashboard requires JavaScript • اس ڈیش بورڈ کے لیے JavaScript فعال کریں
+        </div>
+    </noscript>
+
+    <!-- إشعار عائم (Toast Notification) بديل لـ alert -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 start-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-card border-gold-500/50 px-4 py-3 rounded-xl flex items-center gap-3 shadow-2xl">
+            <div class="w-8 h-8 rounded-lg bg-roseDark-800/70 text-gold-400 border border-gold-500/30 flex items-center justify-center">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p id="toast-title" class="text-sm font-bold text-gold-400">تم الحفظ بنجاح</p>
+                <p id="toast-msg" class="text-xs text-slate-300">تم تحديث بيانات المشروع في المتصفح.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي (Navbar) -->
+    <header class="sticky top-0 z-30 glass-card border-b border-gold-500/25 border-t-0 border-x-0 rounded-none">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 w-full lg:w-auto">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-roseDark-800 via-navy-850 to-gold-600 flex items-center justify-center shadow-lg shadow-roseDark-900/60 border border-gold-500/40 shrink-0">
+                    <i data-lucide="layers" class="w-6 h-6 text-gold-400"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 id="headerTitle" class="text-lg sm:text-xl font-extrabold tracking-tight text-white">مركز قيادة المشاريع</h1>
+                        <span id="headerBadge" class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-roseDark-900/80 text-gold-400 border border-gold-500/35">Google Drive & Dev</span>
+                    </div>
+                    <p id="headerSubtitle" class="text-xs text-slate-300 mt-0.5">
+                        المطور: <span class="text-gold-400 font-semibold">بدر العبدلاوي (بدر / شخمان)</span> • تتبع المشاريع البرمجية والأتمتة
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto justify-between lg:justify-end">
+                <!-- مبدل اللغات الثلاث (العربية / الإنجليزية / الأردو) -->
+                <div id="langSwitcher" role="group" aria-label="Language switcher" class="inline-flex items-center rounded-xl bg-goldBlack-950/90 p-1 border border-gold-500/35">
+                    <button type="button" onclick="setLanguage('ar')" data-lang="ar" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition">العربية</button>
+                    <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition">English</button>
+                    <button type="button" onclick="setLanguage('ur')" data-lang="ur" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition">اردو</button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button id="resetBtn" onclick="resetToDefault()" title="استعادة البيانات الافتراضية" class="px-3 py-2 rounded-xl bg-goldBlack-900/90 hover:bg-navy-850 text-gold-400 text-xs font-semibold border border-gold-500/30 transition flex items-center gap-1.5">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span id="resetBtnText" class="hidden sm:inline">إعادة ضبط</span>
+                    </button>
+                    <button id="importBtn" onclick="triggerImport()" title="استيراد مشاريع من ملف JSON" class="px-3 py-2 rounded-xl bg-goldBlack-900/90 hover:bg-navy-850 text-gold-400 text-xs font-semibold border border-gold-500/30 transition flex items-center gap-1.5">
+                        <i data-lucide="upload" class="w-4 h-4"></i>
+                        <span id="importBtnText" class="hidden sm:inline">استيراد</span>
+                    </button>
+                    <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" onchange="handleImportFile(event)">
+                    <button id="exportBtn" onclick="exportJSON()" title="تصدير نسخة احتياطية JSON" class="px-3 py-2 rounded-xl bg-goldBlack-900/90 hover:bg-navy-850 text-roseDark-300 hover:text-white text-xs font-semibold border border-roseDark-500/35 transition flex items-center gap-1.5">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span id="exportBtnText" class="hidden sm:inline">تصدير</span>
+                    </button>
+                    <button id="addProjectBtn" onclick="openAddModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-roseDark-800 via-roseDark-500 to-gold-500 hover:opacity-95 text-goldBlack-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-roseDark-900/50 border border-gold-400/50 transition flex items-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span id="addProjectBtnText">مشروع جديد</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- قسم المؤشرات الإحصائية العلوية (KPI Cards) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- إجمالي المشاريع -->
+            <div class="glass-card rounded-2xl p-5 transition duration-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p id="kpiTotalLabel" class="text-xs font-semibold text-slate-300">إجمالي المشاريع</p>
+                        <h2 id="kpi-total" class="text-3xl font-extrabold text-gold-400 mt-1 font-mono">14</h2>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-navy-850/90 border border-gold-500/35 flex items-center justify-center text-gold-400">
+                        <i data-lucide="folder-kanban" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-center gap-1.5 text-xs text-slate-300">
+                    <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-roseDark-300"></i>
+                    <span id="kpiTotalSub">مزامنة مع سجل Google Drive</span>
+                </div>
+            </div>
+
+            <!-- المشاريع المكتملة -->
+            <div class="glass-card rounded-2xl p-5 transition duration-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p id="kpiCompletedLabel" class="text-xs font-semibold text-slate-300">المشاريع المكتملة</p>
+                        <h2 id="kpi-completed" class="text-3xl font-extrabold text-gold-400 mt-1 font-mono">6</h2>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-roseDark-900/70 border border-gold-500/35 flex items-center justify-center text-gold-400">
+                        <i data-lucide="check-circle" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-center gap-1.5 text-xs text-gold-400">
+                    <span id="kpi-completed-pct" class="font-mono font-bold">43%</span>
+                    <span id="kpiCompletedSub" class="text-slate-300">من إجمالي محفظة الأعمال</span>
+                </div>
+            </div>
+
+            <!-- قيد التطوير والتنفيذ -->
+            <div class="glass-card rounded-2xl p-5 transition duration-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p id="kpiInProgressLabel" class="text-xs font-semibold text-slate-300">قيد التطوير والعمل</p>
+                        <h2 id="kpi-inprogress" class="text-3xl font-extrabold text-roseDark-300 mt-1 font-mono">7</h2>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-roseDark-900/80 border border-roseDark-500/40 flex items-center justify-center text-roseDark-300">
+                        <i data-lucide="code-2" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-center gap-1.5 text-xs text-slate-300">
+                    <span id="kpi-exploring" class="text-gold-400 font-bold font-mono">1</span>
+                    <span id="kpiExploringSub">قيد الاستكشاف والتجارب</span>
+                </div>
+            </div>
+
+            <!-- متوسط نسبة الإنجاز العام -->
+            <div class="glass-card rounded-2xl p-5 transition duration-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p id="kpiAvgLabel" class="text-xs font-semibold text-slate-300">متوسط نسبة الإنجاز</p>
+                        <h2 id="kpi-avg" class="text-3xl font-extrabold text-gold-400 mt-1 font-mono">79%</h2>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-navy-850/90 border border-roseDark-500/40 flex items-center justify-center text-gold-400">
+                        <i data-lucide="trending-up" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="mt-3 w-full bg-goldBlack-950 rounded-full h-2 overflow-hidden border border-gold-500/20">
+                    <div id="kpi-avg-bar" class="bg-gradient-to-r from-roseDark-500 via-gold-500 to-gold-400 h-2 rounded-full transition-all duration-500" style="width: 79%"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الرسوم البيانية التحليلية -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- توزيع المشاريع حسب التصنيف -->
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h3 id="catChartTitle" class="text-sm font-bold text-white">توزيع المشاريع حسب المجال</h3>
+                        <p id="catChartSub" class="text-xs text-slate-300">التصنيفات التقنية الرئيسية</p>
+                    </div>
+                    <i data-lucide="pie-chart" class="w-4 h-4 text-gold-400"></i>
+                </div>
+                <div class="relative h-52 w-full flex items-center justify-center">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+
+            <!-- نسبة الإنجاز حسب كل تصنيف -->
+            <div class="glass-card rounded-2xl p-5 lg:col-span-2 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h3 id="progChartTitle" class="text-sm font-bold text-white">مؤشر الإنجاز لكل قطاع تقني (%)</h3>
+                        <p id="progChartSub" class="text-xs text-slate-300">متوسط التقدم الفعلي عبر جميع المشاريع في كل تصنيف</p>
+                    </div>
+                    <i data-lucide="bar-chart-3" class="w-4 h-4 text-gold-400"></i>
+                </div>
+                <div class="relative h-52 w-full">
+                    <canvas id="progressChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- شريط البحث والفلاتر التفاعلية -->
+        <section class="glass-card rounded-2xl p-4 space-y-4">
+            <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+                <!-- مربع البحث الفوري -->
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-gold-400 absolute start-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="searchInput" oninput="applyFilters()" placeholder="ابحث باسم المشروع، التقنية (مثل: n8n, Colab, Python, Security)..."
+                        class="w-full bg-goldBlack-950/90 border border-gold-500/25 focus:border-roseDark-500 focus:ring-1 focus:ring-roseDark-500 rounded-xl ps-10 pe-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none transition">
+                </div>
+
+                <!-- فلتر التصنيف -->
+                <div class="flex items-center gap-2">
+                    <label id="categoryFilterLabel" for="categoryFilter" class="text-xs text-slate-300 whitespace-nowrap">التصنيف:</label>
+                    <select id="categoryFilter" onchange="applyFilters()"
+                        class="bg-goldBlack-950/90 border border-gold-500/25 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 outline-none cursor-pointer w-full md:w-auto">
+                        <!-- يتم تعبئة الخيارات ديناميكياً حسب اللغة -->
+                    </select>
+                </div>
+
+                <!-- ترتيب النتائج -->
+                <div class="flex items-center gap-2">
+                    <label id="sortLabel" for="sortSelect" class="text-xs text-slate-300 whitespace-nowrap">الترتيب:</label>
+                    <select id="sortSelect" onchange="applyFilters()"
+                        class="bg-goldBlack-950/90 border border-gold-500/25 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 outline-none cursor-pointer w-full md:w-auto">
+                        <!-- يتم تعبئة الخيارات ديناميكياً حسب اللغة -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- أزرار الفلترة السريعة حسب الحالة -->
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-gold-500/15">
+                <span id="statusFilterLabel" class="text-xs text-slate-300 me-1">الحالة:</span>
+                <button type="button" onclick="setStatusFilter('all')" data-status="all" class="status-pill px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                    <span id="pillAllText">الكل</span> (<span id="count-all" class="font-mono">14</span>)
+                </button>
+                <button type="button" onclick="setStatusFilter('مكتمل')" data-status="مكتمل" class="status-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                    <span id="pillCompletedText">مكتمل</span> (<span id="count-completed" class="font-mono">6</span>)
+                </button>
+                <button type="button" onclick="setStatusFilter('قيد التطوير')" data-status="قيد التطوير" class="status-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-roseDark-500"></span>
+                    <span id="pillInProgressText">قيد التطوير</span> (<span id="count-inprogress" class="font-mono">7</span>)
+                </button>
+                <button type="button" onclick="setStatusFilter('قيد الاستكشاف')" data-status="قيد الاستكشاف" class="status-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                    <span id="pillExploringText">قيد الاستكشاف</span> (<span id="count-exploring" class="font-mono">1</span>)
+                </button>
+            </div>
+        </section>
+
+        <!-- شبكة بطاقات المشاريع -->
+        <section id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <!-- يتم توليد البطاقات ديناميكياً عبر JavaScript -->
+        </section>
+
+        <!-- رسالة في حال عدم وجود نتائج -->
+        <div id="emptyState" class="hidden glass-card rounded-2xl p-12 text-center">
+            <div class="w-16 h-16 rounded-2xl bg-goldBlack-950/90 border border-gold-500/30 mx-auto flex items-center justify-center text-roseDark-300 mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 id="emptyTitle" class="text-lg font-bold text-white">لا توجد مشاريع مطابقة للبحث</h3>
+            <p id="emptyDesc" class="text-sm text-slate-300 mt-1">جرب تغيير كلمات البحث أو إعادة ضبط فلاتر الحالة والتصنيف.</p>
+            <button type="button" id="clearFiltersBtn" onclick="clearFilters()" class="mt-4 px-4 py-2 rounded-xl bg-roseDark-900/80 text-gold-400 border border-gold-500/35 text-xs font-bold hover:bg-roseDark-800 transition">
+                إظهار جميع المشاريع
+            </button>
+        </div>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 pt-2">
+        <div class="glass-card rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-[11px] text-slate-300 flex items-center gap-1.5">
+                <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-gold-400 shrink-0"></i>
+                <span id="footerNoteText">تُحفظ البيانات محلياً في متصفحك (LocalStorage) — صدّر نسخة احتياطية JSON بشكل دوري.</span>
+            </p>
+            <p class="text-[11px] text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="github" class="w-3.5 h-3.5 text-roseDark-300"></i>
+                <a href="https://github.com/khamuxxumahk04-sys/Portfolio_Project_monitory" target="_blank" rel="noopener" class="font-mono text-gold-400 hover:underline underline-offset-2 transition">Portfolio_Project_monitory</a>
+                <span>•</span>
+                <span id="footerCredit">بدر العبدلاوي (شخمان)</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- نافذة إضافة / تعديل مشروع (Modal) -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-goldBlack-950/85 backdrop-blur-sm p-4">
+        <div class="glass-card border-gold-500/40 rounded-2xl w-full max-w-lg p-6 shadow-2xl transform transition-all max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-gold-500/20">
+                <h3 id="modalTitle" class="text-lg font-bold text-white flex items-center gap-2">
+                    <i data-lucide="folder-plus" class="w-5 h-5 text-gold-400"></i>
+                    <span id="modalTitleText">إضافة مشروع جديد</span>
+                </h3>
+                <button type="button" onclick="closeModal()" aria-label="إغلاق النافذة" class="text-slate-300 hover:text-gold-400 p-1 rounded-lg hover:bg-navy-850 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="projectForm" onsubmit="saveProjectForm(event)" class="mt-4 space-y-4">
+                <input type="hidden" id="editProjectId">
+
+                <div>
+                    <label id="formNameLabel" for="projName" class="block text-xs font-semibold text-slate-200 mb-1.5">اسم المشروع</label>
+                    <input type="text" id="projName" required placeholder="مثال: نظام أتمتة التقارير الذكي"
+                        class="w-full bg-goldBlack-950 border border-gold-500/25 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                </div>
+
+                <div>
+                    <label id="formDescLabel" for="projDesc" class="block text-xs font-semibold text-slate-200 mb-1.5">الوصف والتقنيات / مصدر Drive</label>
+                    <textarea id="projDesc" rows="2" required placeholder="وصف موجز للمشروع، التقنيات المستخدمة، أو مسار الملف في Google Drive..."
+                        class="w-full bg-goldBlack-950 border border-gold-500/25 focus:border-gold-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label id="formCategoryLabel" for="projCategory" class="block text-xs font-semibold text-slate-200 mb-1.5">التصنيف</label>
+                        <select id="projCategory" class="w-full bg-goldBlack-950 border border-gold-500/25 focus:border-gold-400 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                            <!-- يتم تعبئة الخيارات ديناميكياً -->
+                        </select>
+                    </div>
+
+                    <div>
+                        <label id="formStatusLabel" for="projStatus" class="block text-xs font-semibold text-slate-200 mb-1.5">الحالة</label>
+                        <select id="projStatus" onchange="syncProgressWithStatus()" class="w-full bg-goldBlack-950 border border-gold-500/25 focus:border-gold-400 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                            <!-- يتم تعبئة الخيارات ديناميكياً -->
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label id="formProgressLabel" for="projProgress" class="text-xs font-semibold text-slate-200">نسبة الإكمال (%)</label>
+                        <span id="modalProgressLabel" class="text-sm font-bold font-mono text-gold-400">50%</span>
+                    </div>
+                    <input type="range" id="projProgress" min="0" max="100" value="50" oninput="document.getElementById('modalProgressLabel').textContent = this.value + '%'" class="w-full">
+                </div>
+
+                <div>
+                    <label id="formTagsLabel" for="projTags" class="block text-xs font-semibold text-slate-200 mb-1.5">الوسوم التقنية (مفصولة بفاصلة)</label>
+                    <input type="text" id="projTags" placeholder="Python, Google Colab, Telegram API"
+                        class="w-full bg-goldBlack-950 border border-gold-500/25 focus:border-gold-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+
+                <div class="pt-3 border-t border-gold-500/20 flex items-center justify-end gap-2.5">
+                    <button type="button" id="cancelModalBtn" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-goldBlack-950 hover:bg-navy-850 text-slate-300 text-xs font-semibold border border-gold-500/20 transition">إلغاء</button>
+                    <button type="submit" id="saveModalBtn" class="px-5 py-2 rounded-xl bg-gradient-to-r from-roseDark-800 to-gold-500 hover:opacity-95 text-goldBlack-950 text-xs font-extrabold shadow-lg transition">حفظ المشروع</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد الحذف أو إعادة الضبط (Custom Confirm Modal) -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-goldBlack-950/85 backdrop-blur-sm p-4">
+        <div class="glass-card border-roseDark-500/45 rounded-2xl w-full max-w-sm p-6 shadow-2xl text-center">
+            <div class="w-12 h-12 rounded-2xl bg-roseDark-900/80 text-roseDark-300 border border-roseDark-500/40 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h3 id="confirmTitle" class="text-base font-bold text-white">تأكيد الإجراء</h3>
+            <p id="confirmMessage" class="text-xs text-slate-300 mt-1.5 leading-relaxed">هل أنت متأكد من رغبتك في المتابعة؟</p>
+            <div class="mt-5 flex items-center justify-center gap-2.5">
+                <button type="button" id="confirmCancelBtn" onclick="closeConfirmModal()" class="flex-1 py-2 rounded-xl bg-goldBlack-950 hover:bg-navy-850 text-slate-300 text-xs font-semibold border border-gold-500/20 transition">تراجع</button>
+                <button type="button" id="confirmActionBtn" class="flex-1 py-2 rounded-xl bg-roseDark-800 hover:bg-roseDark-500 text-white text-xs font-bold border border-gold-500/30 transition">نعم، متابعة</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // قاموس الترجمة الكامل للغات الثلاث (العربية، الإنجليزية، الأردو)
+        const I18N = {
+            ar: {
+                dir: 'rtl',
+                langAttr: 'ar',
+                bodyClass: 'lang-ar',
+                pageTitle: 'لوحة تحكم المشاريع | بدر العبدلاوي (شخمان)',
+                headerTitle: 'مركز قيادة المشاريع',
+                headerBadge: 'Google Drive & Dev',
+                headerSubtitle: 'المطور: <span class="text-gold-400 font-semibold">بدر العبدلاوي (بدر / شخمان)</span> • تتبع المشاريع البرمجية والأتمتة',
+                resetBtn: 'إعادة ضبط',
+                exportBtn: 'تصدير',
+                addProjectBtn: 'مشروع جديد',
+                kpiTotalLabel: 'إجمالي المشاريع',
+                kpiTotalSub: 'مزامنة مع سجل Google Drive',
+                kpiCompletedLabel: 'المشاريع المكتملة',
+                kpiCompletedSub: 'من إجمالي محفظة الأعمال',
+                kpiInProgressLabel: 'قيد التطوير والعمل',
+                kpiExploringSub: 'قيد الاستكشاف والتجارب',
+                kpiAvgLabel: 'متوسط نسبة الإنجاز',
+                catChartTitle: 'توزيع المشاريع حسب المجال',
+                catChartSub: 'التصنيفات التقنية الرئيسية',
+                progChartTitle: 'مؤشر الإنجاز لكل قطاع تقني (%)',
+                progChartSub: 'متوسط التقدم الفعلي عبر جميع المشاريع في كل تصنيف',
+                searchPlaceholder: 'ابحث باسم المشروع، التقنية (مثل: n8n, Colab, Python, Security)...',
+                categoryFilterLabel: 'التصنيف:',
+                allCategories: 'جميع التصنيفات',
+                statusFilterLabel: 'الحالة:',
+                pillAll: 'الكل',
+                emptyTitle: 'لا توجد مشاريع مطابقة للبحث',
+                emptyDesc: 'جرب تغيير كلمات البحث أو إعادة ضبط فلاتر الحالة والتصنيف.',
+                clearFiltersBtn: 'إظهار جميع المشاريع',
+                addModalTitle: 'إضافة مشروع جديد',
+                editModalTitle: 'تعديل بيانات المشروع',
+                formNameLabel: 'اسم المشروع',
+                formNamePlaceholder: 'مثال: نظام أتمتة التقارير الذكي',
+                formDescLabel: 'الوصف والتقنيات / مصدر Drive',
+                formDescPlaceholder: 'وصف موجز للمشروع، التقنيات المستخدمة، أو مسار الملف في Google Drive...',
+                formCategoryLabel: 'التصنيف',
+                formStatusLabel: 'الحالة',
+                formProgressLabel: 'نسبة الإكمال (%)',
+                formTagsLabel: 'الوسوم التقنية (مفصولة بفاصلة)',
+                formTagsPlaceholder: 'Python, Google Colab, Telegram API',
+                cancelBtn: 'إلغاء',
+                saveBtn: 'حفظ المشروع',
+                confirmCancelBtn: 'تراجع',
+                confirmOkBtn: 'نعم، متابعة',
+                completionLabel: 'نسبة الإنجاز',
+                editTooltip: 'تعديل تفاصيل المشروع',
+                deleteTooltip: 'حذف المشروع',
+                sliderAria: 'تعديل نسبة الإنجاز',
+                chartShortCats: ['الذكاء الاصطناعي', 'الأتمتة والسحابة', 'الأدوات الأمنية', 'التجارة الإلكترونية'],
+                chartFullCats: ['الذكاء الاصطناعي وAgents', 'الأتمتة والسحابة', 'الأدوات الأمنية', 'التجارة الإلكترونية'],
+                chartDatasetLabel: 'متوسط الإنجاز (%)',
+                chartTooltipPrefix: ' متوسط الإنجاز: ',
+                categories: {
+                    'الذكاء الاصطناعي وAgents': 'الذكاء الاصطناعي وAgents',
+                    'الأتمتة والسحابة': 'الأتمتة والسحابة',
+                    'الأدوات الأمنية': 'الأدوات الأمنية',
+                    'التجارة الإلكترونية': 'التجارة الإلكترونية'
+                },
+                statuses: {
+                    'مكتمل': 'مكتمل',
+                    'قيد التطوير': 'قيد التطوير',
+                    'قيد الاستكشاف': 'قيد الاستكشاف'
+                },
+                statusEmoji: {
+                    'مكتمل': '✅ مكتمل',
+                    'قيد التطوير': '⚡ قيد التطوير',
+                    'قيد الاستكشاف': '🔭 قيد الاستكشاف'
+                },
+                toastProgressTitle: 'تم تحديث نسبة الإنجاز',
+                toastStatusTitle: 'تم تحديث حالة المشروع',
+                toastStatusPrefix: 'الحالة الجديدة: ',
+                toastAddedTitle: 'تمت إضافة المشروع',
+                toastAddedMsg: (name) => `أُضيف "${name}" إلى لوحة التحكم`,
+                toastEditedTitle: 'تم تعديل المشروع',
+                toastEditedMsg: (name) => `تم حفظ التعديلات على "${name}"`,
+                toastDeletedTitle: 'تم الحذف',
+                toastDeletedMsg: 'تمت إزالة المشروع من القائمة.',
+                toastResetTitle: 'تمت الاستعادة',
+                toastResetMsg: 'تمت استعادة جميع المشاريع الأصلية بنجاح.',
+                toastExportTitle: 'تم التصدير',
+                toastExportMsg: 'تم تحميل ملف JSON بجميع مشاريعك.',
+                confirmDeleteTitle: 'حذف المشروع',
+                confirmDeleteMsg: (name) => `هل أنت متأكد من حذف مشروع "${name}" من لوحة التحكم؟`,
+                confirmResetTitle: 'استعادة البيانات الافتراضية',
+                confirmResetMsg: 'سيتم مسح التعديلات المحفوظة واستعادة قائمة مشاريع بدر الأصلية من Google Drive. هل تود المتابعة؟',
+                defaultSource: 'Google Drive',
+                manualSource: 'إضافة يدوية',
+                importBtn: 'استيراد',
+                importTooltip: 'استيراد مشاريع من ملف JSON',
+                exportTooltip: 'تصدير نسخة احتياطية JSON',
+                resetTooltip: 'استعادة البيانات الافتراضية',
+                sortLabel: 'الترتيب:',
+                sortOptions: { 'default': 'الافتراضي', progressDesc: 'الإنجاز: الأعلى أولاً', progressAsc: 'الإنجاز: الأدنى أولاً', name: 'الاسم (أبجدي)', status: 'الحالة' },
+                footerNote: 'تُحفظ البيانات محلياً في متصفحك (LocalStorage) — صدّر نسخة احتياطية JSON بشكل دوري.',
+                footerCredit: 'بدر العبدلاوي (شخمان)',
+                toastImportTitle: 'تم الاستيراد',
+                toastImportMsg: (n) => `تم استيراد ${n} مشروعاً بنجاح.`,
+                toastImportErrorTitle: 'فشل الاستيراد',
+                toastImportErrorMsg: 'الملف غير صالح — تأكد أنه ملف JSON مُصدَّر من هذه اللوحة.',
+                confirmImportTitle: 'استيراد البيانات',
+                confirmImportMsg: (n, current) => `سيتم استبدال القائمة الحالية (${current} مشروعاً) بـ ${n} مشروعاً من الملف. هل تود المتابعة؟`
+            },
+            en: {
+                dir: 'ltr',
+                langAttr: 'en',
+                bodyClass: 'lang-en',
+                pageTitle: 'Projects Command Dashboard | Badr Abdellaoui (Shakhman)',
+                headerTitle: 'Projects Command Center',
+                headerBadge: 'Google Drive & Dev',
+                headerSubtitle: 'Developer: <span class="text-gold-400 font-semibold">Badr Abdellaoui (Badr / Shakhman)</span> • Software & Automation Tracker',
+                resetBtn: 'Reset',
+                exportBtn: 'Export',
+                addProjectBtn: 'New Project',
+                kpiTotalLabel: 'Total Projects',
+                kpiTotalSub: 'Synced with Google Drive log',
+                kpiCompletedLabel: 'Completed Projects',
+                kpiCompletedSub: 'Of total project portfolio',
+                kpiInProgressLabel: 'In Progress',
+                kpiExploringSub: 'In exploration & testing',
+                kpiAvgLabel: 'Average Completion',
+                catChartTitle: 'Projects by Domain',
+                catChartSub: 'Core technical sectors',
+                progChartTitle: 'Completion Index by Sector (%)',
+                progChartSub: 'Average actual progress across all projects in each category',
+                searchPlaceholder: 'Search project name, stack (e.g., n8n, Colab, Python, Security)...',
+                categoryFilterLabel: 'Category:',
+                allCategories: 'All Categories',
+                statusFilterLabel: 'Status:',
+                pillAll: 'All',
+                emptyTitle: 'No matching projects found',
+                emptyDesc: 'Try adjusting your search keywords or resetting the status and category filters.',
+                clearFiltersBtn: 'Show All Projects',
+                addModalTitle: 'Add New Project',
+                editModalTitle: 'Edit Project Details',
+                formNameLabel: 'Project Name',
+                formNamePlaceholder: 'e.g., Automated Smart Reporting System',
+                formDescLabel: 'Description, Stack & Drive Source',
+                formDescPlaceholder: 'Brief project summary, tech stack, or Google Drive file path...',
+                formCategoryLabel: 'Category',
+                formStatusLabel: 'Status',
+                formProgressLabel: 'Completion (%)',
+                formTagsLabel: 'Tech Tags (comma-separated)',
+                formTagsPlaceholder: 'Python, Google Colab, Telegram API',
+                cancelBtn: 'Cancel',
+                saveBtn: 'Save Project',
+                confirmCancelBtn: 'Cancel',
+                confirmOkBtn: 'Yes, Continue',
+                completionLabel: 'Completion',
+                editTooltip: 'Edit project details',
+                deleteTooltip: 'Delete project',
+                sliderAria: 'Adjust completion percentage',
+                chartShortCats: ['AI & Agents', 'Automation & Cloud', 'Security Tools', 'E-Commerce'],
+                chartFullCats: ['AI & Agents', 'Automation & Cloud', 'Security Tools', 'E-Commerce'],
+                chartDatasetLabel: 'Avg Completion (%)',
+                chartTooltipPrefix: ' Avg Completion: ',
+                categories: {
+                    'الذكاء الاصطناعي وAgents': 'AI & Agents',
+                    'الأتمتة والسحابة': 'Automation & Cloud',
+                    'الأدوات الأمنية': 'Security Tools',
+                    'التجارة الإلكترونية': 'E-Commerce'
+                },
+                statuses: {
+                    'مكتمل': 'Completed',
+                    'قيد التطوير': 'In Progress',
+                    'قيد الاستكشاف': 'Exploring'
+                },
+                statusEmoji: {
+                    'مكتمل': '✅ Completed',
+                    'قيد التطوير': '⚡ In Progress',
+                    'قيد الاستكشاف': '🔭 Exploring'
+                },
+                toastProgressTitle: 'Completion Updated',
+                toastStatusTitle: 'Status Updated',
+                toastStatusPrefix: 'New status: ',
+                toastAddedTitle: 'Project Added',
+                toastAddedMsg: (name) => `"${name}" was added to the dashboard`,
+                toastEditedTitle: 'Project Updated',
+                toastEditedMsg: (name) => `Changes saved for "${name}"`,
+                toastDeletedTitle: 'Deleted',
+                toastDeletedMsg: 'Project removed from the list.',
+                toastResetTitle: 'Reset Complete',
+                toastResetMsg: 'All original projects have been restored.',
+                toastExportTitle: 'Exported',
+                toastExportMsg: 'JSON file downloaded with all your projects.',
+                confirmDeleteTitle: 'Delete Project',
+                confirmDeleteMsg: (name) => `Are you sure you want to delete "${name}" from the dashboard?`,
+                confirmResetTitle: 'Restore Default Data',
+                confirmResetMsg: 'Saved changes will be cleared and Badr’s original Google Drive projects restored. Continue?',
+                defaultSource: 'Google Drive',
+                manualSource: 'Manual Entry',
+                importBtn: 'Import',
+                importTooltip: 'Import projects from a JSON file',
+                exportTooltip: 'Export a JSON backup',
+                resetTooltip: 'Restore default data',
+                sortLabel: 'Sort:',
+                sortOptions: { 'default': 'Default', progressDesc: 'Completion: High to Low', progressAsc: 'Completion: Low to High', name: 'Name (A–Z)', status: 'Status' },
+                footerNote: 'Data is stored locally in your browser (LocalStorage) — export a JSON backup regularly.',
+                footerCredit: 'Badr Abdellaoui (Shakhman)',
+                toastImportTitle: 'Import Complete',
+                toastImportMsg: (n) => `${n} projects imported successfully.`,
+                toastImportErrorTitle: 'Import Failed',
+                toastImportErrorMsg: 'Invalid file — make sure it is a JSON file exported from this dashboard.',
+                confirmImportTitle: 'Import Data',
+                confirmImportMsg: (n, current) => `Your current list (${current} projects) will be replaced with ${n} projects from the file. Continue?`
+            },
+            ur: {
+                dir: 'rtl',
+                langAttr: 'ur',
+                bodyClass: 'lang-ur',
+                pageTitle: 'پروجیکٹس کمانڈ ڈیش بورڈ | بدر العبدلاوی (شخمان)',
+                headerTitle: 'پروجیکٹس کمانڈ سینٹر',
+                headerBadge: 'Google Drive & Dev',
+                headerSubtitle: 'ڈیویلپر: <span class="text-gold-400 font-semibold">بدر العبدلاوی (بدر / شخمان)</span> • سافٹ ویئر اور آٹومیشن ٹریکر',
+                resetBtn: 'ری سیٹ',
+                exportBtn: 'ایکسپورٹ',
+                addProjectBtn: 'نیا پروجیکٹ',
+                kpiTotalLabel: 'کل پروجیکٹس',
+                kpiTotalSub: 'گوگل ڈرائیو لاگ کے ساتھ ہم آہنگ',
+                kpiCompletedLabel: 'مکمل پروجیکٹس',
+                kpiCompletedSub: 'کل پورٹ فولیو کا حصہ',
+                kpiInProgressLabel: 'جاری کام',
+                kpiExploringSub: 'تحقیق اور تجربات کے مرحلے میں',
+                kpiAvgLabel: 'اوسط تکمیل',
+                catChartTitle: 'شعبے کے لحاظ سے تقسیم',
+                catChartSub: 'بنیادی تکنیکی زمرے',
+                progChartTitle: 'ہر شعبے کی تکمیل کا اشاریہ (%)',
+                progChartSub: 'ہر زمرے کے پروجیکٹس کی اوسط پیش رفت',
+                searchPlaceholder: 'پروجیکٹ کا نام یا ٹیک تلاش کریں (مثلاً: n8n, Colab, Python, Security)...',
+                categoryFilterLabel: 'زمرہ:',
+                allCategories: 'تمام زمرے',
+                statusFilterLabel: 'حیثیت:',
+                pillAll: 'سب',
+                emptyTitle: 'کوئی مماثل پروجیکٹ نہیں ملا',
+                emptyDesc: 'تلاش کے الفاظ تبدیل کریں یا حیثیت اور زمرے کے فلٹرز ری سیٹ کریں۔',
+                clearFiltersBtn: 'تمام پروجیکٹس دکھائیں',
+                addModalTitle: 'نیا پروجیکٹ شامل کریں',
+                editModalTitle: 'پروجیکٹ کی تفصیلات تبدیل کریں',
+                formNameLabel: 'پروجیکٹ کا نام',
+                formNamePlaceholder: 'مثال: سمارٹ رپورٹنگ آٹومیشن سسٹم',
+                formDescLabel: 'تفصیل، ٹیک اور ڈرائیو سورس',
+                formDescPlaceholder: 'پروجیکٹ کا مختصر تعارف، ٹیکنالوجی یا گوگل ڈرائیو فائل کا راستہ...',
+                formCategoryLabel: 'زمرہ',
+                formStatusLabel: 'حیثیت',
+                formProgressLabel: 'تکمیل کی شرح (%)',
+                formTagsLabel: 'ٹیک ٹیگز (کوما سے جدا کریں)',
+                formTagsPlaceholder: 'Python, Google Colab, Telegram API',
+                cancelBtn: 'منسوخ کریں',
+                saveBtn: 'پروجیکٹ محفوظ کریں',
+                confirmCancelBtn: 'واپس',
+                confirmOkBtn: 'ہاں، جاری رکھیں',
+                completionLabel: 'تکمیل',
+                editTooltip: 'پروجیکٹ میں ترمیم کریں',
+                deleteTooltip: 'پروجیکٹ حذف کریں',
+                sliderAria: 'تکمیل کی شرح تبدیل کریں',
+                chartShortCats: ['AI اور ایجنٹس', 'آٹومیشن و کلاؤڈ', 'سیکیورٹی ٹولز', 'ای کامرس'],
+                chartFullCats: ['AI اور ایجنٹس', 'آٹومیشن و کلاؤڈ', 'سیکیورٹی ٹولز', 'ای کامرس'],
+                chartDatasetLabel: 'اوسط تکمیل (%)',
+                chartTooltipPrefix: ' اوسط تکمیل: ',
+                categories: {
+                    'الذكاء الاصطناعي وAgents': 'AI اور ایجنٹس',
+                    'الأتمتة والسحابة': 'آٹومیشن و کلاؤڈ',
+                    'الأدوات الأمنية': 'سیکیورٹی ٹولز',
+                    'التجارة الإلكترونية': 'ای کامرس'
+                },
+                statuses: {
+                    'مكتمل': 'مکمل',
+                    'قيد التطوير': 'جاری کام',
+                    'قيد الاستكشاف': 'زیر تحقیق'
+                },
+                statusEmoji: {
+                    'مكتمل': '✅ مکمل',
+                    'قيد التطوير': '⚡ جاری کام',
+                    'قيد الاستكشاف': '🔭 زیر تحقیق'
+                },
+                toastProgressTitle: 'تکمیل کی شرح اپڈیٹ ہو گئی',
+                toastStatusTitle: 'پروجیکٹ کی حیثیت اپڈیٹ ہو گئی',
+                toastStatusPrefix: 'نئی حیثیت: ',
+                toastAddedTitle: 'پروجیکٹ شامل کر دیا گیا',
+                toastAddedMsg: (name) => `"${name}" ڈیش بورڈ میں شامل ہو گیا`,
+                toastEditedTitle: 'پروجیکٹ اپڈیٹ ہو گیا',
+                toastEditedMsg: (name) => `"${name}" کی تبدیلیاں محفوظ ہو گئیں`,
+                toastDeletedTitle: 'حذف کر دیا گیا',
+                toastDeletedMsg: 'پروجیکٹ فہرست سے ہٹا دیا گیا۔',
+                toastResetTitle: 'ری سیٹ مکمل',
+                toastResetMsg: 'تمام اصل پروجیکٹس بحال کر دیے گئے ہیں۔',
+                toastExportTitle: 'ایکسپورٹ مکمل',
+                toastExportMsg: 'آپ کے پروجیکٹس کی JSON فائل ڈاؤن لوڈ ہو گئی۔',
+                confirmDeleteTitle: 'پروجیکٹ حذف کریں',
+                confirmDeleteMsg: (name) => `کیا آپ واقعی "${name}" کو ڈیش بورڈ سے حذف کرنا چاہتے ہیں؟`,
+                confirmResetTitle: 'ڈیفالٹ ڈیٹا بحال کریں',
+                confirmResetMsg: 'محفوظ شدہ تبدیلیاں ختم ہو جائیں گی اور بدر کے اصل گوگل ڈرائیو پروجیکٹس بحال ہوں گے۔ کیا آپ جاری رکھنا چاہتے ہیں؟',
+                defaultSource: 'Google Drive',
+                manualSource: 'دستی اندراج',
+                importBtn: 'امپورٹ',
+                importTooltip: 'JSON فائل سے پروجیکٹس امپورٹ کریں',
+                exportTooltip: 'JSON بیک اپ ایکسپورٹ کریں',
+                resetTooltip: 'ڈیفالٹ ڈیٹا بحال کریں',
+                sortLabel: 'ترتیب:',
+                sortOptions: { 'default': 'ڈیفالٹ', progressDesc: 'تکمیل: زیادہ سے کم', progressAsc: 'تکمیل: کم سے زیادہ', name: 'نام (حروف تہجی)', status: 'حیثیت' },
+                footerNote: 'ڈیٹا آپ کے براؤزر میں مقامی طور پر محفوظ ہوتا ہے (LocalStorage) — وقتاً فوقتاً JSON بیک اپ ایکسپورٹ کریں۔',
+                footerCredit: 'بدر العبدلاوی (شخمان)',
+                toastImportTitle: 'امپورٹ مکمل',
+                toastImportMsg: (n) => `${n} پروجیکٹس کامیابی سے امپورٹ ہو گئے۔`,
+                toastImportErrorTitle: 'امپورٹ ناکام',
+                toastImportErrorMsg: 'فائل غیر معتبر ہے — یقینی بنائیں کہ یہ اسی ڈیش بورڈ سے ایکسپورٹ شدہ JSON فائل ہے۔',
+                confirmImportTitle: 'ڈیٹا امپورٹ کریں',
+                confirmImportMsg: (n, current) => `موجودہ فہرست (${current} پروجیکٹس) فائل کے ${n} پروجیکٹس سے بدل جائے گی۔ کیا آپ جاری رکھنا چاہتے ہیں؟`
+            }
+        };
+
+        // البيانات الافتراضية الحقيقية المستخرجة من Google Drive وسجل أعمال بدر العبدلاوي (بدر / شخمان) مع ترجماتها
+        const DEFAULT_PROJECTS = [
+            {
+                id: 'proj-1',
+                name: 'نظام Nexus_AG للوكلاء الذكيين',
+                description: 'بناء نظام الوكلاء الذكي المستقل على Google Colab — مستخرج من ملف Drive: "يكملوا بناء نظام Nexus_AG".',
+                translations: {
+                    en: {
+                        name: 'Nexus_AG Autonomous AI Agents System',
+                        description: 'Building an autonomous AI agent system on Google Colab — extracted from Drive file: "يكملوا بناء نظام Nexus_AG".'
+                    },
+                    ur: {
+                        name: 'Nexus_AG خود مختار AI ایجنٹس سسٹم',
+                        description: 'گوگل کولیب پر خود مختار AI ایجنٹ سسٹم کی تعمیر — ڈرائیو فائل سے ماخوذ: "يكملوا بناء نظام Nexus_AG"۔'
+                    }
+                },
+                status: 'قيد التطوير',
+                progress: 65,
+                category: 'الذكاء الاصطناعي وAgents',
+                source: 'Google Drive',
+                tags: ['Google Colab', 'AI Agents', 'Python']
+            },
+            {
+                id: 'proj-2',
+                name: 'حزمة مهارات وشخصية جيجي (Gigi Skill)',
+                description: 'تطوير ملفات الهوية والمهارات وصلاحيات الوصول (Access Control & Agent-I Infinity) ضمن مجلد Drive الخاص بجيجي.',
+                translations: {
+                    en: {
+                        name: 'Gigi Skill & Persona Package',
+                        description: 'Developing identity files, skills, and access permissions (Access Control & Agent-I Infinity) inside Gigi’s Drive folder.'
+                    },
+                    ur: {
+                        name: 'جی جی اسکل اور پرسونہ پیکیج',
+                        description: 'جی جی کے ڈرائیو فولڈر میں شناختی فائلیں، مہارتیں اور رسائی کے اختیارات (Access Control & Agent-I Infinity) تیار کرنا۔'
+                    }
+                },
+                status: 'قيد التطوير',
+                progress: 70,
+                category: 'الذكاء الاصطناعي وAgents',
+                source: 'Google Drive',
+                tags: ['Agent-I Infinity', 'Access Control', 'Prompts']
+            },
+            {
+                id: 'proj-3',
+                name: 'منظومة أتمتة التجارة الإلكترونية وأبحاث السوق',
+                description: 'حزمة متكاملة لتحليل الأسواق والمنتجات عبر بوتات تيليجرام، قاعدة بيانات Supabase، وأدوات استخراج البيانات (Scrapers).',
+                translations: {
+                    en: {
+                        name: 'E-Commerce Automation & Market Research Suite',
+                        description: 'Integrated suite for market and product analysis via Telegram bots, Supabase database, and data scrapers.'
+                    },
+                    ur: {
+                        name: 'ای کامرس آٹومیشن اور مارکیٹ ریسرچ سسٹم',
+                        description: 'ٹیلیگرام بوٹس، Supabase ڈیٹا بیس اور ڈیٹا اسکریپرز کے ذریعے مارکیٹ اور مصنوعات کے تجزیے کا مکمل نظام۔'
+                    }
+                },
+                status: 'قيد التطوير',
+                progress: 75,
+                category: 'التجارة الإلكترونية',
+                source: 'Dev Workspace',
+                tags: ['Telegram Bots', 'Supabase', 'Scraper']
+            },
+            {
+                id: 'proj-4',
+                name: 'متجر Dodi Store 16 الرقمي',
+                description: 'واجهة عرض المنتجات الرقمية المستضافة على Cloudflare Pages والمتكاملة مع متجر Etsy للمنتجات القابلة للتحميل.',
+                translations: {
+                    en: {
+                        name: 'Dodi Store 16 Digital Storefront',
+                        description: 'Digital product showcase hosted on Cloudflare Pages and integrated with Etsy for downloadable assets.'
+                    },
+                    ur: {
+                        name: 'ڈوڈی اسٹور 16 ڈیجیٹل اسٹور',
+                        description: 'کلاؤڈ فلیئر پیجز پر ہوسٹ شدہ ڈیجیٹل مصنوعات کا شوکیس جو ڈاؤن لوڈ ایبل اشیاء کے لیے Etsy سے منسلک ہے۔'
+                    }
+                },
+                status: 'مكتمل',
+                progress: 100,
+                category: 'التجارة الإلكترونية',
+                source: 'Cloudflare & Etsy',
+                tags: ['Cloudflare Pages', 'Etsy', 'Digital Products']
+            },
+            {
+                id: 'proj-5',
+                name: 'لوحة تحكم Ashirati Smart Hub',
+                description: 'تطبيق سحابي تفاعلي مبني بلغة Python وإطار Streamlit لإدارة العمليات والبيانات الذكية.',
+                translations: {
+                    en: {
+                        name: 'Ashirati Smart Hub Dashboard',
+                        description: 'Interactive cloud application built with Python and Streamlit for smart operations and data management.'
+                    },
+                    ur: {
+                        name: 'عشیراتی اسمارٹ ہب ڈیش بورڈ',
+                        description: 'اسمارٹ آپریشنز اور ڈیٹا کے انتظام کے لیے Python اور Streamlit سے تیار کردہ انٹرایکٹو کلاؤڈ ایپ۔'
+                    }
+                },
+                status: 'مكتمل',
+                progress: 100,
+                category: 'الأتمتة والسحابة',
+                source: 'Streamlit Cloud',
+                tags: ['Python', 'Streamlit', 'Cloud App']
+            },
+            {
+                id: 'proj-6',
+                name: 'محول تقارير النشاط الأمني اليومي',
+                description: 'أداة أتمتة لتحويل سجلات وملاحظات الدوريات الأمنية إلى تقارير Excel احترافية مع دمج الصور الميدانية تلقائياً.',
+                translations: {
+                    en: {
+                        name: 'Daily Security Activity Report Converter',
+                        description: 'Automation tool converting security patrol logs and notes into polished Excel reports with automatic photo embedding.'
+                    },
+                    ur: {
+                        name: 'روزانہ سیکیورٹی سرگرمی رپورٹ کنورٹر',
+                        description: 'سیکیورٹی گشت کے ریکارڈ اور نوٹس کو خودکار تصویر شمولیت کے ساتھ پروفیشنل Excel رپورٹس میں بدلنے والا ٹول۔'
+                    }
+                },
+                status: 'مكتمل',
+                progress: 100,
+                category: 'الأدوات الأمنية',
+                source: 'Security Ops',
+                tags: ['Python', 'Excel Automation', 'Image Embedding']
+            },
+            {
+                id: 'proj-7',
+                name: 'تطبيق AtcSecurity للموبايل',
+                description: 'نموذج أولي متكامل لتطبيق هاتف مخصص للتواصل الأمني الفوري وإدارة البلاغات والتقارير الميدانية.',
+                translations: {
+                    en: {
+                        name: 'AtcSecurity Mobile App',
+                        description: 'Complete mobile prototype built for instant security communication, incident alerts, and field reports.'
+                    },
+                    ur: {
+                        name: 'AtcSecurity موبائل ایپ',
+                        description: 'فوری سیکیورٹی رابطے، الرٹس اور فیلڈ رپورٹس کے انتظام کے لیے مکمل موبائل پروٹوٹائپ۔'
+                    }
+                },
+                status: 'مكتمل',
+                progress: 90,
+                category: 'الأدوات الأمنية',
+                source: 'Mobile Prototype',
+                tags: ['Mobile UI', 'Security Comms', 'Prototype']
+            },
+            {
+                id: 'proj-8',
+                name: 'نظام الإبلاغ الفوري عن الحوادث عبر QR والرؤية الحاسوبية',
+                description: 'منظومة مسح رموز QR في المواقع الأمنية مع تحليل الصور بالرؤية الحاسوبية لتسريع توثيق الحوادث.',
+                translations: {
+                    en: {
+                        name: 'Instant Incident Reporting via QR & Computer Vision',
+                        description: 'QR checkpoint scanning system paired with computer vision image analysis to accelerate incident documentation.'
+                    },
+                    ur: {
+                        name: 'QR اور کمپیوٹر وژن کے ذریعے فوری واقعہ رپورٹنگ',
+                        description: 'سیکیورٹی مقامات پر QR اسکیننگ اور کمپیوٹر وژن کے ذریعے واقعات کی تیز دستاویز کاری کا نظام۔'
+                    }
+                },
+                status: 'قيد التطوير',
+                progress: 45,
+                category: 'الأدوات الأمنية',
+                source: 'R&D Security',
+                tags: ['Computer Vision', 'QR Code', 'Incident Reporting']
+            },
+            {
+                id: 'proj-9',
+                name: 'استضافة تطبيقات FastAPI على Hugging Face Spaces',
+                description: 'تهيئة حاويات Docker وواجهات Gradio لتشغيل واجهات برمجة التطبيقات السريعة FastAPI مجاناً على السحابة.',
+                translations: {
+                    en: {
+                        name: 'Hosting FastAPI Apps on Hugging Face Spaces',
+                        description: 'Configuring Docker containers and Gradio interfaces to run FastAPI services on free cloud spaces.'
+                    },
+                    ur: {
+                        name: 'Hugging Face Spaces پر FastAPI ایپس کی ہوسٹنگ',
+                        description: 'کلاؤڈ اسپیسز پر FastAPI سروسز چلانے کے لیے Docker کنٹینرز اور Gradio انٹرفیس کی ترتیب۔'
+                    }
+                },
+                status: 'قيد التطوير',
+                progress: 60,
+                category: 'الأتمتة والسحابة',
+                source: 'Hugging Face',
+                tags: ['FastAPI', 'Docker', 'Gradio']
+            },
+            {
+                id: 'proj-10',
+                name: 'أتمتة سير العمل عبر n8n و Docker السحابي',
+                description: 'بنية تحتية ذاتية الاستضافة (Self-hosted n8n) لربط الخدمات عبر Webhooks وتنفيذ مهام الأتمتة المجدولة باستقرار عالٍ.',
+                translations: {
+                    en: {
+                        name: 'Workflow Automation with n8n & Cloud Docker',
+                        description: 'Self-hosted n8n infrastructure connecting services via Webhooks for reliable scheduled automations.'
+                    },
+                    ur: {
+                        name: 'n8n اور کلاؤڈ Docker کے ذریعے ورک فلو آٹومیشن',
+                        description: 'ویب ہکس کے ذریعے سروسز جوڑنے اور طے شدہ آٹومیشن کے لیے سیلف ہوسٹڈ n8n انفراسٹرکچر۔'
+                    }
+                },
+                status: 'مكتمل',
+                progress: 95,
+                category: 'الأتمتة والسحابة',
+                source: 'Docker & Webhooks',
+                tags: ['n8n', 'Docker', 'Webhooks']
+            },
+            {
+                id: 'proj-11',
+                name: 'نظام مراقبة وتحليل أسواق العملات الرقمية',
+                description: 'مراقب لحظي لدفتر الأوامر (Order Book) وعقود الفيوتشر والسبوت عبر واجهة Binance API لاكتشاف السيولة.',
+                translations: {
+                    en: {
+                        name: 'Crypto Market Order Book & Liquidity Monitor',
+                        description: 'Real-time monitor for Order Book, Futures, and Spot markets via Binance API to detect liquidity shifts.'
+                    },
+                    ur: {
+                        name: 'کرپٹو مارکیٹ آرڈر بک اور لیکویڈیٹی مانیٹر',
+                        description: 'لیکویڈیٹی جانچنے کے لیے Binance API کے ذریعے آرڈر بک، فیوچرز اور اسپاٹ مارکیٹ کا لائیو مانیٹر۔'
+                    }
+                },
+                status: 'قيد التطوير',
+                progress: 55,
+                category: 'الأتمتة والسحابة',
+                source: 'Trading Tools',
+                tags: ['Binance API', 'Order Book', 'Futures & Spot']
+            },
+            {
+                id: 'proj-12',
+                name: 'مولد السير الذاتية ثنائية اللغة عبر Termux',
+                description: 'أداة سطر أوامر تعمل على بيئة Android Termux لتوليد سير ذاتية PDF احترافية بالعربية والإنجليزية باستخدام WeasyPrint و PyPDF.',
+                translations: {
+                    en: {
+                        name: 'Bilingual Resume Generator via Termux',
+                        description: 'CLI tool running in Android Termux to generate bilingual Arabic/English PDF resumes using WeasyPrint and PyPDF.'
+                    },
+                    ur: {
+                        name: 'Termux کے ذریعے دو لسانی سی وی جنریٹر',
+                        description: 'WeasyPrint اور PyPDF کے ذریعے عربی و انگریزی PDF ریزیومے بنانے والا Termux کمانڈ لائن ٹول۔'
+                    }
+                },
+                status: 'مكتمل',
+                progress: 100,
+                category: 'الأتمتة والسحابة',
+                source: 'Termux / Linux',
+                tags: ['Termux', 'WeasyPrint', 'PyPDF']
+            },
+            {
+                id: 'proj-13',
+                name: 'بيئة النماذج المحلية على Android و PC',
+                description: 'تشغيل وتحسين نماذج اللغة الكبيرة محلياً بدون إنترنت باستخدام LiteRT و llama.cpp و Ollama و OpenClaw.',
+                translations: {
+                    en: {
+                        name: 'Local LLM Runtime for Android & PC',
+                        description: 'Running and optimizing local language models offline using LiteRT, llama.cpp, Ollama, and OpenClaw.'
+                    },
+                    ur: {
+                        name: 'اینڈرائیڈ اور پی سی کے لیے لوکل LLM ماحول',
+                        description: 'LiteRT، llama.cpp، Ollama اور OpenClaw کے ذریعے آف لائن لینگویج ماڈلز چلانے کا نظام۔'
+                    }
+                },
+                status: 'قيد التطوير',
+                progress: 80,
+                category: 'الذكاء الاصطناعي وAgents',
+                source: 'Local AI Lab',
+                tags: ['llama.cpp', 'Ollama', 'LiteRT', 'OpenClaw']
+            },
+            {
+                id: 'proj-14',
+                name: 'دفاتر تجارب Google Colab ومساحة عمل LLM',
+                description: 'سلسلة دفاتر تجريبية (Untitled3.ipynb / Untitled4.ipynb) لاختبار النماذج اللغوية ومعالجة البيانات السحابية.',
+                translations: {
+                    en: {
+                        name: 'Google Colab Experiment Notebooks & LLM Lab',
+                        description: 'Experimental notebooks (Untitled3.ipynb / Untitled4.ipynb) for testing LLMs and cloud data workflows.'
+                    },
+                    ur: {
+                        name: 'گوگل کولیب تجرباتی نوٹ بکس اور LLM لیب',
+                        description: 'لینگویج ماڈلز اور کلاؤڈ ڈیٹا کی جانچ کے لیے تجرباتی نوٹ بکس (Untitled3.ipynb / Untitled4.ipynb)۔'
+                    }
+                },
+                status: 'قيد الاستكشاف',
+                progress: 40,
+                category: 'الذكاء الاصطناعي وAgents',
+                source: 'Google Drive',
+                tags: ['Jupyter', 'Google Colab', 'LLM Experiments']
+            }
+        ];
+
+        const STORAGE_KEY = 'bader_shakhman_projects_v1';
+        const LANG_STORAGE_KEY = 'bader_shakhman_lang_v1';
+
+        let projects = [];
+        let currentLang = 'ar';
+        let currentStatusFilter = 'all';
+        let categoryChartInstance = null;
+        let progressChartInstance = null;
+
+        // إرجاع نص الترجمة الحالي حسب اللغة
+        function t() {
+            return I18N[currentLang] || I18N.ar;
+        }
+
+        // إرجاع العنوان والوصف المترجم للمشروع مع الحفاظ على التعديلات المخصصة للمستخدم
+        function getLocalizedProjectFields(proj) {
+            if (currentLang === 'ar') {
+                return { name: proj.name, description: proj.description };
+            }
+            const tr = proj.translations && proj.translations[currentLang];
+            return {
+                name: (tr && tr.name) ? tr.name : proj.name,
+                description: (tr && tr.description) ? tr.description : proj.description
+            };
+        }
+
+        // تهيئة التطبيق عند التحميل
+        window.addEventListener('DOMContentLoaded', () => {
+            loadLanguage();
+            loadProjects();
+            applyLanguageUI();
+            renderAll();
+
+            // إغلاق النوافذ بمفتاح Escape، واختصار "/" للتركيز على البحث
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal();
+                    closeConfirmModal();
+                }
+                if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+                    e.preventDefault();
+                    document.getElementById('searchInput').focus();
+                }
+            });
+
+            // إغلاق النافذة عند النقر خارج محتواها
+            [['projectModal', closeModal], ['confirmModal', closeConfirmModal]].forEach(([id, closer]) => {
+                const modal = document.getElementById(id);
+                modal.addEventListener('mousedown', (e) => {
+                    if (e.target === modal) closer();
+                });
+            });
+        });
+
+        // تحميل اللغة المحفوظة
+        function loadLanguage() {
+            try {
+                const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+                if (savedLang && I18N[savedLang]) {
+                    currentLang = savedLang;
+                }
+            } catch (e) {
+                console.error('Error loading language:', e);
+            }
+        }
+
+        // تعيين اللغة وحفظها وتحديث الواجهة والرسوم البيانية
+        function setLanguage(lang) {
+            if (!I18N[lang]) return;
+            currentLang = lang;
+            try {
+                localStorage.setItem(LANG_STORAGE_KEY, lang);
+            } catch (e) {
+                console.error('Error saving language:', e);
+            }
+            applyLanguageUI();
+            renderAll();
+        }
+
+        // تطبيق الاتجاه والخط والنصوص الثابتة على واجهة المستخدم
+        function applyLanguageUI() {
+            const dict = t();
+            const htmlEl = document.documentElement;
+            htmlEl.setAttribute('lang', dict.langAttr);
+            htmlEl.setAttribute('dir', dict.dir);
+
+            document.body.classList.remove('lang-ar', 'lang-en', 'lang-ur');
+            document.body.classList.add(dict.bodyClass);
+
+            document.getElementById('pageTitle').textContent = dict.pageTitle;
+            document.getElementById('headerTitle').textContent = dict.headerTitle;
+            document.getElementById('headerBadge').textContent = dict.headerBadge;
+            document.getElementById('headerSubtitle').innerHTML = dict.headerSubtitle;
+
+            document.getElementById('resetBtnText').textContent = dict.resetBtn;
+            document.getElementById('resetBtn').title = dict.resetTooltip;
+            document.getElementById('exportBtnText').textContent = dict.exportBtn;
+            document.getElementById('exportBtn').title = dict.exportTooltip;
+            document.getElementById('importBtnText').textContent = dict.importBtn;
+            document.getElementById('importBtn').title = dict.importTooltip;
+            document.getElementById('addProjectBtnText').textContent = dict.addProjectBtn;
+            document.getElementById('footerNoteText').textContent = dict.footerNote;
+            document.getElementById('footerCredit').textContent = dict.footerCredit;
+
+            document.getElementById('kpiTotalLabel').textContent = dict.kpiTotalLabel;
+            document.getElementById('kpiTotalSub').textContent = dict.kpiTotalSub;
+            document.getElementById('kpiCompletedLabel').textContent = dict.kpiCompletedLabel;
+            document.getElementById('kpiCompletedSub').textContent = dict.kpiCompletedSub;
+            document.getElementById('kpiInProgressLabel').textContent = dict.kpiInProgressLabel;
+            document.getElementById('kpiExploringSub').textContent = dict.kpiExploringSub;
+            document.getElementById('kpiAvgLabel').textContent = dict.kpiAvgLabel;
+
+            document.getElementById('catChartTitle').textContent = dict.catChartTitle;
+            document.getElementById('catChartSub').textContent = dict.catChartSub;
+            document.getElementById('progChartTitle').textContent = dict.progChartTitle;
+            document.getElementById('progChartSub').textContent = dict.progChartSub;
+
+            document.getElementById('searchInput').placeholder = dict.searchPlaceholder;
+            document.getElementById('categoryFilterLabel').textContent = dict.categoryFilterLabel;
+            document.getElementById('statusFilterLabel').textContent = dict.statusFilterLabel;
+
+            document.getElementById('pillAllText').textContent = dict.pillAll;
+            document.getElementById('pillCompletedText').textContent = dict.statuses['مكتمل'];
+            document.getElementById('pillInProgressText').textContent = dict.statuses['قيد التطوير'];
+            document.getElementById('pillExploringText').textContent = dict.statuses['قيد الاستكشاف'];
+
+            document.getElementById('emptyTitle').textContent = dict.emptyTitle;
+            document.getElementById('emptyDesc').textContent = dict.emptyDesc;
+            document.getElementById('clearFiltersBtn').textContent = dict.clearFiltersBtn;
+
+            // نصوص النموذج (Modal)
+            document.getElementById('formNameLabel').textContent = dict.formNameLabel;
+            document.getElementById('projName').placeholder = dict.formNamePlaceholder;
+            document.getElementById('formDescLabel').textContent = dict.formDescLabel;
+            document.getElementById('projDesc').placeholder = dict.formDescPlaceholder;
+            document.getElementById('formCategoryLabel').textContent = dict.formCategoryLabel;
+            document.getElementById('formStatusLabel').textContent = dict.formStatusLabel;
+            document.getElementById('formProgressLabel').textContent = dict.formProgressLabel;
+            document.getElementById('formTagsLabel').textContent = dict.formTagsLabel;
+            document.getElementById('projTags').placeholder = dict.formTagsPlaceholder;
+            document.getElementById('cancelModalBtn').textContent = dict.cancelBtn;
+            document.getElementById('saveModalBtn').textContent = dict.saveBtn;
+            document.getElementById('confirmCancelBtn').textContent = dict.confirmCancelBtn;
+            document.getElementById('confirmActionBtn').textContent = dict.confirmOkBtn;
+
+            // تحديث القوائم المنسدلة للتصنيف والحالة مع الحفاظ على القيمة المحددة
+            const catFilterEl = document.getElementById('categoryFilter');
+            const prevCatFilter = catFilterEl.value || 'all';
+            const catKeys = Object.keys(dict.categories);
+            catFilterEl.innerHTML = `<option value="all">${escapeHtml(dict.allCategories)}</option>` +
+                catKeys.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(dict.categories[k])}</option>`).join('');
+            catFilterEl.value = prevCatFilter;
+
+            // قائمة الترتيب
+            const sortEl = document.getElementById('sortSelect');
+            const prevSort = sortEl.value || 'default';
+            sortEl.innerHTML = Object.keys(dict.sortOptions).map(k => `<option value="${k}">${escapeHtml(dict.sortOptions[k])}</option>`).join('');
+            sortEl.value = prevSort;
+            document.getElementById('sortLabel').textContent = dict.sortLabel;
+
+            const projCatEl = document.getElementById('projCategory');
+            const prevProjCat = projCatEl.value || catKeys[0];
+            projCatEl.innerHTML = catKeys.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(dict.categories[k])}</option>`).join('');
+            projCatEl.value = prevProjCat;
+
+            const projStatusEl = document.getElementById('projStatus');
+            const prevProjStatus = projStatusEl.value || 'قيد التطوير';
+            const statusKeys = Object.keys(dict.statuses);
+            projStatusEl.innerHTML = statusKeys.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(dict.statuses[k])}</option>`).join('');
+            projStatusEl.value = prevProjStatus;
+
+            // تمييز زر اللغة النشط
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if (btn.dataset.lang === currentLang) {
+                    btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-gradient-to-r from-roseDark-800 to-gold-500 text-goldBlack-950 shadow transition';
+                } else {
+                    btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-gold-400 transition';
+                }
+            });
+
+            // تحديث حالة أزرار الفلترة السريعة
+            syncStatusPillStyles();
+        }
+
+        function syncStatusPillStyles() {
+            document.querySelectorAll('.status-pill').forEach(btn => {
+                if (btn.dataset.status === currentStatusFilter) {
+                    btn.className = 'status-pill active px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-roseDark-800 to-gold-500 text-goldBlack-950 shadow-sm transition flex items-center gap-1.5';
+                } else {
+                    btn.className = 'status-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-goldBlack-950/90 text-slate-300 hover:bg-navy-850 border border-gold-500/20 transition flex items-center gap-1.5';
+                }
+            });
+        }
+
+        // تحميل المشاريع من LocalStorage أو استخدام الافتراضية
+        function loadProjects() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    projects = JSON.parse(saved);
+                } else {
+                    projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+                    saveProjectsToStorage();
+                }
+            } catch (e) {
+                console.error('Error loading from localStorage:', e);
+                projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+            }
+        }
+
+        function saveProjectsToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+            } catch (e) {
+                console.error('Error saving to localStorage:', e);
+            }
+        }
+
+        // تحديث الواجهة بالكامل
+        function renderAll() {
+            updateKPIs();
+            updateFilterCounts();
+            applyFilters();
+            renderCharts();
+            refreshIcons();
+        }
+
+        // حساب وتحديث بطاقات المؤشرات العلوية
+        function updateKPIs() {
+            const total = projects.length;
+            const completed = projects.filter(p => p.status === 'مكتمل').length;
+            const inProgress = projects.filter(p => p.status === 'قيد التطوير').length;
+            const exploring = projects.filter(p => p.status === 'قيد الاستكشاف').length;
+
+            const avgProgress = total > 0
+                ? Math.round(projects.reduce((acc, p) => acc + Number(p.progress), 0) / total)
+                : 0;
+            const completedPct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+            document.getElementById('kpi-total').textContent = total;
+            document.getElementById('kpi-completed').textContent = completed;
+            document.getElementById('kpi-completed-pct').textContent = `${completedPct}%`;
+            document.getElementById('kpi-inprogress').textContent = inProgress;
+            document.getElementById('kpi-exploring').textContent = exploring;
+            document.getElementById('kpi-avg').textContent = `${avgProgress}%`;
+            document.getElementById('kpi-avg-bar').style.width = `${avgProgress}%`;
+        }
+
+        // تحديث عدادات أزرار الفلترة
+        function updateFilterCounts() {
+            document.getElementById('count-all').textContent = projects.length;
+            document.getElementById('count-completed').textContent = projects.filter(p => p.status === 'مكتمل').length;
+            document.getElementById('count-inprogress').textContent = projects.filter(p => p.status === 'قيد التطوير').length;
+            document.getElementById('count-exploring').textContent = projects.filter(p => p.status === 'قيد الاستكشاف').length;
+        }
+
+        // تغيير فلتر الحالة
+        function setStatusFilter(status) {
+            currentStatusFilter = status;
+            syncStatusPillStyles();
+            applyFilters();
+        }
+
+        // تطبيق البحث والفلاتر وعرض البطاقات
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+            const categoryVal = document.getElementById('categoryFilter').value;
+
+            const filtered = projects.filter(proj => {
+                const loc = getLocalizedProjectFields(proj);
+                const catLabel = (t().categories[proj.category] || proj.category).toLowerCase();
+                const statusLabel = (t().statuses[proj.status] || proj.status).toLowerCase();
+
+                const matchesStatus = currentStatusFilter === 'all' || proj.status === currentStatusFilter;
+                const matchesCategory = categoryVal === 'all' || proj.category === categoryVal;
+                const matchesSearch = !searchTerm ||
+                    loc.name.toLowerCase().includes(searchTerm) ||
+                    loc.description.toLowerCase().includes(searchTerm) ||
+                    proj.name.toLowerCase().includes(searchTerm) ||
+                    proj.description.toLowerCase().includes(searchTerm) ||
+                    catLabel.includes(searchTerm) ||
+                    statusLabel.includes(searchTerm) ||
+                    (proj.tags && proj.tags.some(tag => tag.toLowerCase().includes(searchTerm)));
+
+                return matchesStatus && matchesCategory && matchesSearch;
+            });
+
+            // ترتيب النتائج حسب الخيار المحدد
+            const sortVal = document.getElementById('sortSelect').value || 'default';
+            const statusOrder = { 'مكتمل': 0, 'قيد التطوير': 1, 'قيد الاستكشاف': 2 };
+            const locName = p => getLocalizedProjectFields(p).name;
+            if (sortVal === 'progressDesc') filtered.sort((a, b) => b.progress - a.progress);
+            else if (sortVal === 'progressAsc') filtered.sort((a, b) => a.progress - b.progress);
+            else if (sortVal === 'name') filtered.sort((a, b) => locName(a).localeCompare(locName(b), t().langAttr));
+            else if (sortVal === 'status') filtered.sort((a, b) => (statusOrder[a.status] ?? 9) - (statusOrder[b.status] ?? 9) || b.progress - a.progress);
+
+            renderProjectCards(filtered);
+        }
+
+        function clearFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = 'all';
+            setStatusFilter('all');
+        }
+
+        // الحصول على ألوان وأيقونة كل تصنيف بهوية الأزرق الداكن والوردي الداكن والذهبي
+        function getCategoryStyle(category) {
+            switch (category) {
+                case 'الذكاء الاصطناعي وAgents':
+                    return { badge: 'bg-roseDark-900/75 text-roseDark-300 border-roseDark-500/45', icon: 'bot' };
+                case 'الأتمتة والسحابة':
+                    return { badge: 'bg-navy-850/90 text-gold-400 border-gold-500/40', icon: 'cloud-cog' };
+                case 'الأدوات الأمنية':
+                    return { badge: 'bg-roseDark-950/90 text-gold-400 border-roseDark-500/50', icon: 'shield-check' };
+                case 'التجارة الإلكترونية':
+                    return { badge: 'bg-navy-900/90 text-roseDark-300 border-gold-500/35', icon: 'shopping-bag' };
+                default:
+                    return { badge: 'bg-goldBlack-900 text-gold-400 border-gold-500/30', icon: 'folder' };
+            }
+        }
+
+        // الحصول على تدرج شريط التقدم بالهوية الذهبية والوردية الداكنة والزرقاء الداكنة
+        function getProgressColor(progress, status) {
+            if (status === 'مكتمل' || progress >= 90) return 'from-gold-600 via-gold-400 to-roseDark-300';
+            if (status === 'قيد الاستكشاف') return 'from-navy-850 via-roseDark-800 to-gold-400';
+            if (progress >= 65) return 'from-roseDark-800 via-roseDark-500 to-gold-400';
+            return 'from-roseDark-900 via-roseDark-500 to-gold-500';
+        }
+
+        // توليد بطاقات المشاريع
+        function renderProjectCards(list) {
+            const grid = document.getElementById('projectsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const dict = t();
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                refreshIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = list.map(proj => {
+                const loc = getLocalizedProjectFields(proj);
+                const catStyle = getCategoryStyle(proj.category);
+                const barGradient = getProgressColor(proj.progress, proj.status);
+                const catDisplay = dict.categories[proj.category] || proj.category;
+                const sourceDisplay = proj.source === 'إضافة يدوية' ? dict.manualSource : (proj.source || dict.defaultSource);
+
+                const tagsHtml = (proj.tags || []).map(tag =>
+                    `<span class="px-2 py-0.5 text-[11px] font-mono rounded-md bg-goldBlack-950/90 text-gold-400 border border-gold-500/25">${escapeHtml(tag)}</span>`
+                ).join('');
+
+                const statusKeys = ['مكتمل', 'قيد التطوير', 'قيد الاستكشاف'];
+                const statusOptionsHtml = statusKeys.map(stKey => {
+                    const label = dict.statusEmoji[stKey] || dict.statuses[stKey] || stKey;
+                    const selected = proj.status === stKey ? 'selected' : '';
+                    return `<option value="${escapeHtml(stKey)}" class="bg-goldBlack-950 text-gold-400" ${selected}>${escapeHtml(label)}</option>`;
+                }).join('');
+
+                return `
+                <article class="glass-card rounded-2xl p-5 flex flex-col justify-between transition duration-200 group">
+                    <div>
+                        <!-- رأس البطاقة: التصنيف وأزرار التعديل والحذف -->
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold border ${catStyle.badge}">
+                                <i data-lucide="${catStyle.icon}" class="w-3.5 h-3.5"></i>
+                                ${escapeHtml(catDisplay)}
+                            </span>
+                            <div class="flex items-center gap-1 opacity-85 group-hover:opacity-100 transition">
+                                <button type="button" onclick="openEditModal('${proj.id}')" title="${escapeHtml(dict.editTooltip)}" class="p-1.5 rounded-lg bg-goldBlack-950/80 hover:bg-roseDark-800/70 text-slate-300 hover:text-gold-400 border border-gold-500/20 transition">
+                                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button type="button" onclick="confirmDeleteProject('${proj.id}')" title="${escapeHtml(dict.deleteTooltip)}" class="p-1.5 rounded-lg bg-goldBlack-950/80 hover:bg-roseDark-900 text-slate-300 hover:text-roseDark-300 border border-roseDark-500/25 transition">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- عنوان المشروع ووصفه -->
+                        <h3 class="text-base font-extrabold text-white leading-snug mb-1.5 group-hover:text-gold-400 transition">
+                            ${escapeHtml(loc.name)}
+                        </h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4 line-clamp-3">
+                            ${escapeHtml(loc.description)}
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 pt-3 border-t border-gold-500/15">
+                        <!-- الوسوم التقنية -->
+                        <div class="flex flex-wrap gap-1.5">
+                            ${tagsHtml}
+                        </div>
+
+                        <!-- شريط التقدم التفاعلي والنسبة المئوية -->
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-300 font-semibold">${escapeHtml(dict.completionLabel)}</span>
+                                <span id="pct-text-${proj.id}" class="font-mono font-extrabold text-sm ${proj.progress == 100 ? 'text-gold-400' : 'text-roseDark-300'}">${proj.progress}%</span>
+                            </div>
+
+                            <!-- شريط بصري -->
+                            <div class="w-full bg-goldBlack-950 rounded-full h-2.5 overflow-hidden p-0.5 border border-gold-500/25">
+                                <div id="bar-${proj.id}" class="bg-gradient-to-r ${barGradient} h-full rounded-full transition-all duration-300" style="width: ${proj.progress}%"></div>
+                            </div>
+
+                            <!-- شريط تحكم مباشر لتعديل النسبة -->
+                            <div class="pt-1 flex items-center gap-2">
+                                <input type="range" min="0" max="100" step="5" value="${proj.progress}"
+                                    aria-label="${escapeHtml(dict.sliderAria)}"
+                                    oninput="liveUpdateProgress('${proj.id}', this.value)"
+                                    onchange="commitProgressChange('${proj.id}', this.value)"
+                                    class="w-full">
+                            </div>
+                        </div>
+
+                        <!-- تغيير الحالة مباشرة من البطاقة -->
+                        <div class="flex items-center justify-between gap-2 pt-1">
+                            <span class="text-[11px] text-slate-400 flex items-center gap-1">
+                                <i data-lucide="database" class="w-3 h-3 text-gold-400"></i>
+                                ${escapeHtml(sourceDisplay)}
+                            </span>
+
+                            <select onchange="quickStatusChange('${proj.id}', this.value)"
+                                class="text-xs font-bold rounded-xl px-2.5 py-1.5 outline-none cursor-pointer border transition
+                                ${proj.status === 'مكتمل' ? 'bg-gold-500/15 text-gold-400 border-gold-500/40' :
+                                  proj.status === 'قيد التطوير' ? 'bg-roseDark-900/80 text-roseDark-300 border-roseDark-500/45' :
+                                  'bg-navy-850/90 text-gold-400 border-gold-500/30'}">
+                                ${statusOptionsHtml}
+                            </select>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            refreshIcons();
+        }
+
+        // تحديث بصري فوري أثناء سحب شريط النسبة
+        function liveUpdateProgress(id, val) {
+            const pctText = document.getElementById(`pct-text-${id}`);
+            const bar = document.getElementById(`bar-${id}`);
+            if (pctText) {
+                pctText.textContent = `${val}%`;
+                pctText.className = `font-mono font-extrabold text-sm ${val == 100 ? 'text-gold-400' : 'text-roseDark-300'}`;
+            }
+            if (bar) {
+                bar.style.width = `${val}%`;
+            }
+        }
+
+        // حفظ التغيير في النسبة وتحديث الحالة تلقائياً إذا بلغت 100%
+        function commitProgressChange(id, val) {
+            const numVal = parseInt(val, 10);
+            const proj = projects.find(p => p.id === id);
+            if (!proj) return;
+
+            proj.progress = numVal;
+            if (numVal === 100 && proj.status !== 'مكتمل') {
+                proj.status = 'مكتمل';
+            } else if (numVal < 100 && proj.status === 'مكتمل') {
+                proj.status = 'قيد التطوير';
+            }
+
+            const loc = getLocalizedProjectFields(proj);
+            saveProjectsToStorage();
+            renderAll();
+            showToast(t().toastProgressTitle, `${loc.name}: ${numVal}%`);
+        }
+
+        // تغيير الحالة مباشرة من القائمة المنسدلة داخل البطاقة
+        function quickStatusChange(id, newStatus) {
+            const proj = projects.find(p => p.id === id);
+            if (!proj) return;
+
+            proj.status = newStatus;
+            if (newStatus === 'مكتمل' && proj.progress < 90) {
+                proj.progress = 100;
+            } else if (newStatus === 'قيد التطوير' && proj.progress === 100) {
+                proj.progress = 85;
+            }
+
+            const statusText = t().statuses[newStatus] || newStatus;
+            saveProjectsToStorage();
+            renderAll();
+            showToast(t().toastStatusTitle, `${t().toastStatusPrefix}${statusText}`);
+        }
+
+        // رسم وتحديث الرسوم البيانية (Chart.js) بألوان الأزرق الداكن والوردي الداكن والأسود الذهبي
+        function renderCharts() {
+            if (!window.Chart) return; // حماية في حال تعذر تحميل مكتبة الرسوم البيانية
+            const dict = t();
+            const categories = [
+                'الذكاء الاصطناعي وAgents',
+                'الأتمتة والسحابة',
+                'الأدوات الأمنية',
+                'التجارة الإلكترونية'
+            ];
+
+            const counts = categories.map(cat => projects.filter(p => p.category === cat).length);
+            const avgProgressByCat = categories.map(cat => {
+                const items = projects.filter(p => p.category === cat);
+                if (items.length === 0) return 0;
+                return Math.round(items.reduce((sum, item) => sum + Number(item.progress), 0) / items.length);
+            });
+
+            Chart.defaults.color = '#e2e8f0';
+            Chart.defaults.font.family = currentLang === 'ur'
+                ? "'Noto Nastaliq Urdu', 'Cairo', sans-serif"
+                : currentLang === 'en'
+                    ? "'Inter', 'Cairo', sans-serif"
+                    : "'Cairo', 'Inter', sans-serif";
+
+            const paletteBg = [
+                'rgba(212, 77, 132, 0.85)',
+                'rgba(212, 175, 55, 0.85)',
+                'rgba(139, 34, 82, 0.88)',
+                'rgba(243, 210, 122, 0.82)'
+            ];
+            const paletteBorder = [
+                '#f48fb1',
+                '#f3d27a',
+                '#d44d84',
+                '#d4af37'
+            ];
+
+            // 1. الرسم الدائري لتوزيع المشاريع
+            const ctxCat = document.getElementById('categoryChart').getContext('2d');
+            if (categoryChartInstance) categoryChartInstance.destroy();
+
+            categoryChartInstance = new Chart(ctxCat, {
+                type: 'doughnut',
+                data: {
+                    labels: dict.chartShortCats,
+                    datasets: [{
+                        data: counts,
+                        backgroundColor: paletteBg,
+                        borderColor: '#09090b',
+                        borderWidth: 3,
+                        hoverOffset: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '68%',
+                    plugins: {
+                        legend: {
+                            position: currentLang === 'en' ? 'right' : 'left',
+                            labels: {
+                                boxWidth: 12,
+                                padding: 12,
+                                color: '#f8fafc',
+                                font: { size: 11, weight: '600' }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 2. الرسم العمودي لمتوسط نسبة الإنجاز لكل مجال
+            const ctxProg = document.getElementById('progressChart').getContext('2d');
+            if (progressChartInstance) progressChartInstance.destroy();
+
+            progressChartInstance = new Chart(ctxProg, {
+                type: 'bar',
+                data: {
+                    labels: dict.chartFullCats,
+                    datasets: [{
+                        label: dict.chartDatasetLabel,
+                        data: avgProgressByCat,
+                        backgroundColor: paletteBg,
+                        borderColor: paletteBorder,
+                        borderWidth: 1.5,
+                        borderRadius: 8,
+                        barThickness: 28
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            min: 0,
+                            max: 100,
+                            grid: { color: 'rgba(212, 175, 55, 0.12)' },
+                            ticks: { color: '#f3d27a', callback: val => val + '%' }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { font: { size: 11, weight: '600' }, color: '#f8fafc' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => `${dict.chartTooltipPrefix}${ctx.raw}%`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // إدارة نافذة الإضافة والتعديل
+        function openAddModal() {
+            const dict = t();
+            document.getElementById('editProjectId').value = '';
+            document.getElementById('modalTitle').innerHTML = `<i data-lucide="folder-plus" class="w-5 h-5 text-gold-400"></i><span>${escapeHtml(dict.addModalTitle)}</span>`;
+            document.getElementById('projectForm').reset();
+            document.getElementById('projProgress').value = 50;
+            document.getElementById('modalProgressLabel').textContent = '50%';
+
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+            document.getElementById('projName').focus();
+        }
+
+        function openEditModal(id) {
+            const proj = projects.find(p => p.id === id);
+            if (!proj) return;
+            const dict = t();
+            const loc = getLocalizedProjectFields(proj);
+
+            document.getElementById('editProjectId').value = proj.id;
+            document.getElementById('modalTitle').innerHTML = `<i data-lucide="edit-3" class="w-5 h-5 text-gold-400"></i><span>${escapeHtml(dict.editModalTitle)}</span>`;
+            document.getElementById('projName').value = loc.name;
+            document.getElementById('projDesc').value = loc.description;
+            document.getElementById('projCategory').value = proj.category;
+            document.getElementById('projStatus').value = proj.status;
+            document.getElementById('projProgress').value = proj.progress;
+            document.getElementById('modalProgressLabel').textContent = `${proj.progress}%`;
+            document.getElementById('projTags').value = (proj.tags || []).join(', ');
+
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+            document.getElementById('projName').focus();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function syncProgressWithStatus() {
+            const status = document.getElementById('projStatus').value;
+            const slider = document.getElementById('projProgress');
+            if (status === 'مكتمل') {
+                slider.value = 100;
+                document.getElementById('modalProgressLabel').textContent = '100%';
+            } else if (Number(slider.value) === 100) {
+                slider.value = 90;
+                document.getElementById('modalProgressLabel').textContent = '90%';
+            }
+        }
+
+        function saveProjectForm(e) {
+            e.preventDefault();
+            const dict = t();
+            const id = document.getElementById('editProjectId').value;
+            const nameInput = document.getElementById('projName').value.trim();
+            const descInput = document.getElementById('projDesc').value.trim();
+            const category = document.getElementById('projCategory').value;
+            const status = document.getElementById('projStatus').value;
+            const progress = parseInt(document.getElementById('projProgress').value, 10);
+            const tagsRaw = document.getElementById('projTags').value;
+            const tags = tagsRaw ? tagsRaw.split(',').map(tag => tag.trim()).filter(Boolean) : ['Custom'];
+            // مواءمة الحالة مع النسبة: اكتمال 100% يعني مشروع مكتمل
+            const finalStatus = progress === 100 ? 'مكتمل' : status;
+
+            if (id) {
+                const idx = projects.findIndex(p => p.id === id);
+                if (idx !== -1) {
+                    const updated = { ...projects[idx], category, status: finalStatus, progress, tags };
+                    if (currentLang === 'ar') {
+                        updated.name = nameInput;
+                        updated.description = descInput;
+                    } else {
+                        updated.translations = {
+                            ...(projects[idx].translations || {}),
+                            [currentLang]: { name: nameInput, description: descInput }
+                        };
+                    }
+                    projects[idx] = updated;
+                }
+                showToast(dict.toastEditedTitle, dict.toastEditedMsg(nameInput));
+            } else {
+                const newProj = {
+                    id: 'proj-' + Date.now(),
+                    name: nameInput,
+                    description: descInput,
+                    translations: currentLang === 'ar' ? {} : {
+                        [currentLang]: { name: nameInput, description: descInput }
+                    },
+                    status: finalStatus,
+                    progress,
+                    category,
+                    source: 'إضافة يدوية',
+                    tags
+                };
+                projects.unshift(newProj);
+                showToast(dict.toastAddedTitle, dict.toastAddedMsg(nameInput));
+            }
+
+            saveProjectsToStorage();
+            closeModal();
+            renderAll();
+        }
+
+        // نافذة التأكيد المخصصة (بديل confirm)
+        function showConfirm(title, msg, onConfirm) {
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmMessage').textContent = msg;
+            const btn = document.getElementById('confirmActionBtn');
+            btn.onclick = () => {
+                onConfirm();
+                closeConfirmModal();
+            };
+            const modal = document.getElementById('confirmModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirmModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmDeleteProject(id) {
+            const proj = projects.find(p => p.id === id);
+            if (!proj) return;
+            const dict = t();
+            const loc = getLocalizedProjectFields(proj);
+            showConfirm(
+                dict.confirmDeleteTitle,
+                dict.confirmDeleteMsg(loc.name),
+                () => {
+                    projects = projects.filter(p => p.id !== id);
+                    saveProjectsToStorage();
+                    renderAll();
+                    showToast(dict.toastDeletedTitle, dict.toastDeletedMsg);
+                }
+            );
+        }
+
+        function resetToDefault() {
+            const dict = t();
+            showConfirm(
+                dict.confirmResetTitle,
+                dict.confirmResetMsg,
+                () => {
+                    projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+                    saveProjectsToStorage();
+                    clearFilters();
+                    renderAll();
+                    showToast(dict.toastResetTitle, dict.toastResetMsg);
+                }
+            );
+        }
+
+        // تصدير البيانات كملف JSON
+        function exportJSON() {
+            const dict = t();
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(projects, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "bader_projects_dashboard.json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showToast(dict.toastExportTitle, dict.toastExportMsg);
+        }
+
+        // استيراد البيانات من ملف JSON (نسخة احتياطية مُصدَّرة من اللوحة)
+        function triggerImport() {
+            document.getElementById('importFileInput').click();
+        }
+
+        function handleImportFile(event) {
+            const file = event.target.files && event.target.files[0];
+            event.target.value = '';
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const dict = t();
+                let imported;
+                try {
+                    imported = normalizeImportedProjects(JSON.parse(reader.result));
+                } catch (err) {
+                    console.error('Import error:', err);
+                    showToast(dict.toastImportErrorTitle, dict.toastImportErrorMsg);
+                    return;
+                }
+                showConfirm(
+                    dict.confirmImportTitle,
+                    dict.confirmImportMsg(imported.length, projects.length),
+                    () => {
+                        projects = imported;
+                        saveProjectsToStorage();
+                        clearFilters();
+                        renderAll();
+                        showToast(dict.toastImportTitle, dict.toastImportMsg(imported.length));
+                    }
+                );
+            };
+            reader.onerror = () => showToast(t().toastImportErrorTitle, t().toastImportErrorMsg);
+            reader.readAsText(file, 'utf-8');
+        }
+
+        // التحقق من بنية الملف المستورد وتنظيف كل حقل قبل اعتماده
+        function normalizeImportedProjects(data) {
+            if (!Array.isArray(data) || data.length === 0) throw new Error('Invalid projects array');
+            const validStatuses = ['مكتمل', 'قيد التطوير', 'قيد الاستكشاف'];
+            const validCategories = Object.keys(I18N.ar.categories);
+            const seenIds = new Set();
+            return data.map((item, i) => {
+                if (!item || typeof item !== 'object' || typeof item.name !== 'string' || !item.name.trim()) {
+                    throw new Error('Invalid project at index ' + i);
+                }
+                let id = (typeof item.id === 'string' && /^[\w-]{1,64}$/.test(item.id)) ? item.id : '';
+                if (!id || seenIds.has(id)) id = 'proj-' + Date.now() + '-' + i;
+                seenIds.add(id);
+                const progress = Math.max(0, Math.min(100, Math.round(Number(item.progress) || 0)));
+                const translations = {};
+                ['en', 'ur'].forEach(lng => {
+                    const tr = item.translations && item.translations[lng];
+                    if (tr && typeof tr.name === 'string' && typeof tr.description === 'string') {
+                        translations[lng] = { name: tr.name, description: tr.description };
+                    }
+                });
+                return {
+                    id,
+                    name: item.name.trim(),
+                    description: typeof item.description === 'string' ? item.description : '',
+                    translations,
+                    status: validStatuses.includes(item.status) ? item.status : 'قيد التطوير',
+                    progress,
+                    category: validCategories.includes(item.category) ? item.category : validCategories[0],
+                    source: typeof item.source === 'string' && item.source.trim() ? item.source.trim() : 'إضافة يدوية',
+                    tags: Array.isArray(item.tags) ? item.tags.filter(tag => typeof tag === 'string' && tag.trim()).map(tag => tag.trim()).slice(0, 12) : []
+                };
+            });
+        }
+
+        // إشعار Toast
+        let toastTimeout;
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-msg').textContent = msg;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // تحديث الأيقونات بأمان حتى لو تعذر تحميل مكتبة Lucide
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        // حماية النصوص من XSS
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>

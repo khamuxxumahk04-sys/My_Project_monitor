@@ -1,0 +1,339 @@
+[
+  {
+    "id": "proj-1",
+    "name": "نظام Nexus_AG للوكلاء الذكيين",
+    "description": "بناء نظام الوكلاء الذكي المستقل على Google Colab — مستخرج من ملف Drive: \"يكملوا بناء نظام Nexus_AG\".",
+    "translations": {
+      "en": {
+        "name": "Nexus_AG Autonomous AI Agents System",
+        "description": "Building an autonomous AI agent system on Google Colab — extracted from Drive file: \"يكملوا بناء نظام Nexus_AG\"."
+      },
+      "ur": {
+        "name": "Nexus_AG خود مختار AI ایجنٹس سسٹم",
+        "description": "گوگل کولیب پر خود مختار AI ایجنٹ سسٹم کی تعمیر — ڈرائیو فائل سے ماخوذ: \"يكملوا بناء نظام Nexus_AG\"۔"
+      }
+    },
+    "status": "قيد التطوير",
+    "progress": 65,
+    "category": "الذكاء الاصطناعي وAgents",
+    "source": "Google Drive",
+    "tags": [
+      "Google Colab",
+      "AI Agents",
+      "Python"
+    ]
+  },
+  {
+    "id": "proj-2",
+    "name": "حزمة مهارات وشخصية جيجي (Gigi Skill)",
+    "description": "تطوير ملفات الهوية والمهارات وصلاحيات الوصول (Access Control & Agent-I Infinity) ضمن مجلد Drive الخاص بجيجي.",
+    "translations": {
+      "en": {
+        "name": "Gigi Skill & Persona Package",
+        "description": "Developing identity files, skills, and access permissions (Access Control & Agent-I Infinity) inside Gigi’s Drive folder."
+      },
+      "ur": {
+        "name": "جی جی اسکل اور پرسونہ پیکیج",
+        "description": "جی جی کے ڈرائیو فولڈر میں شناختی فائلیں، مہارتیں اور رسائی کے اختیارات (Access Control & Agent-I Infinity) تیار کرنا۔"
+      }
+    },
+    "status": "قيد التطوير",
+    "progress": 70,
+    "category": "الذكاء الاصطناعي وAgents",
+    "source": "Google Drive",
+    "tags": [
+      "Agent-I Infinity",
+      "Access Control",
+      "Prompts"
+    ]
+  },
+  {
+    "id": "proj-3",
+    "name": "منظومة أتمتة التجارة الإلكترونية وأبحاث السوق",
+    "description": "حزمة متكاملة لتحليل الأسواق والمنتجات عبر بوتات تيليجرام، قاعدة بيانات Supabase، وأدوات استخراج البيانات (Scrapers).",
+    "translations": {
+      "en": {
+        "name": "E-Commerce Automation & Market Research Suite",
+        "description": "Integrated suite for market and product analysis via Telegram bots, Supabase database, and data scrapers."
+      },
+      "ur": {
+        "name": "ای کامرس آٹومیشن اور مارکیٹ ریسرچ سسٹم",
+        "description": "ٹیلیگرام بوٹس، Supabase ڈیٹا بیس اور ڈیٹا اسکریپرز کے ذریعے مارکیٹ اور مصنوعات کے تجزیے کا مکمل نظام۔"
+      }
+    },
+    "status": "قيد التطوير",
+    "progress": 75,
+    "category": "التجارة الإلكترونية",
+    "source": "Dev Workspace",
+    "tags": [
+      "Telegram Bots",
+      "Supabase",
+      "Scraper"
+    ]
+  },
+  {
+    "id": "proj-4",
+    "name": "متجر Dodi Store 16 الرقمي",
+    "description": "واجهة عرض المنتجات الرقمية المستضافة على Cloudflare Pages والمتكاملة مع متجر Etsy للمنتجات القابلة للتحميل.",
+    "translations": {
+      "en": {
+        "name": "Dodi Store 16 Digital Storefront",
+        "description": "Digital product showcase hosted on Cloudflare Pages and integrated with Etsy for downloadable assets."
+      },
+      "ur": {
+        "name": "ڈوڈی اسٹور 16 ڈیجیٹل اسٹور",
+        "description": "کلاؤڈ فلیئر پیجز پر ہوسٹ شدہ ڈیجیٹل مصنوعات کا شوکیس جو ڈاؤن لوڈ ایبل اشیاء کے لیے Etsy سے منسلک ہے۔"
+      }
+    },
+    "status": "مكتمل",
+    "progress": 100,
+    "category": "التجارة الإلكترونية",
+    "source": "Cloudflare & Etsy",
+    "tags": [
+      "Cloudflare Pages",
+      "Etsy",
+      "Digital Products"
+    ]
+  },
+  {
+    "id": "proj-5",
+    "name": "لوحة تحكم Ashirati Smart Hub",
+    "description": "تطبيق سحابي تفاعلي مبني بلغة Python وإطار Streamlit لإدارة العمليات والبيانات الذكية.",
+    "translations": {
+      "en": {
+        "name": "Ashirati Smart Hub Dashboard",
+        "description": "Interactive cloud application built with Python and Streamlit for smart operations and data management."
+      },
+      "ur": {
+        "name": "عشیراتی اسمارٹ ہب ڈیش بورڈ",
+        "description": "اسمارٹ آپریشنز اور ڈیٹا کے انتظام کے لیے Python اور Streamlit سے تیار کردہ انٹرایکٹو کلاؤڈ ایپ۔"
+      }
+    },
+    "status": "مكتمل",
+    "progress": 100,
+    "category": "الأتمتة والسحابة",
+    "source": "Streamlit Cloud",
+    "tags": [
+      "Python",
+      "Streamlit",
+      "Cloud App"
+    ]
+  },
+  {
+    "id": "proj-6",
+    "name": "محول تقارير النشاط الأمني اليومي",
+    "description": "أداة أتمتة لتحويل سجلات وملاحظات الدوريات الأمنية إلى تقارير Excel احترافية مع دمج الصور الميدانية تلقائياً.",
+    "translations": {
+      "en": {
+        "name": "Daily Security Activity Report Converter",
+        "description": "Automation tool converting security patrol logs and notes into polished Excel reports with automatic photo embedding."
+      },
+      "ur": {
+        "name": "روزانہ سیکیورٹی سرگرمی رپورٹ کنورٹر",
+        "description": "سیکیورٹی گشت کے ریکارڈ اور نوٹس کو خودکار تصویر شمولیت کے ساتھ پروفیشنل Excel رپورٹس میں بدلنے والا ٹول۔"
+      }
+    },
+    "status": "مكتمل",
+    "progress": 100,
+    "category": "الأدوات الأمنية",
+    "source": "Security Ops",
+    "tags": [
+      "Python",
+      "Excel Automation",
+      "Image Embedding"
+    ]
+  },
+  {
+    "id": "proj-7",
+    "name": "تطبيق AtcSecurity للموبايل",
+    "description": "نموذج أولي متكامل لتطبيق هاتف مخصص للتواصل الأمني الفوري وإدارة البلاغات والتقارير الميدانية.",
+    "translations": {
+      "en": {
+        "name": "AtcSecurity Mobile App",
+        "description": "Complete mobile prototype built for instant security communication, incident alerts, and field reports."
+      },
+      "ur": {
+        "name": "AtcSecurity موبائل ایپ",
+        "description": "فوری سیکیورٹی رابطے، الرٹس اور فیلڈ رپورٹس کے انتظام کے لیے مکمل موبائل پروٹوٹائپ۔"
+      }
+    },
+    "status": "مكتمل",
+    "progress": 90,
+    "category": "الأدوات الأمنية",
+    "source": "Mobile Prototype",
+    "tags": [
+      "Mobile UI",
+      "Security Comms",
+      "Prototype"
+    ]
+  },
+  {
+    "id": "proj-8",
+    "name": "نظام الإبلاغ الفوري عن الحوادث عبر QR والرؤية الحاسوبية",
+    "description": "منظومة مسح رموز QR في المواقع الأمنية مع تحليل الصور بالرؤية الحاسوبية لتسريع توثيق الحوادث.",
+    "translations": {
+      "en": {
+        "name": "Instant Incident Reporting via QR & Computer Vision",
+        "description": "QR checkpoint scanning system paired with computer vision image analysis to accelerate incident documentation."
+      },
+      "ur": {
+        "name": "QR اور کمپیوٹر وژن کے ذریعے فوری واقعہ رپورٹنگ",
+        "description": "سیکیورٹی مقامات پر QR اسکیننگ اور کمپیوٹر وژن کے ذریعے واقعات کی تیز دستاویز کاری کا نظام۔"
+      }
+    },
+    "status": "قيد التطوير",
+    "progress": 45,
+    "category": "الأدوات الأمنية",
+    "source": "R&D Security",
+    "tags": [
+      "Computer Vision",
+      "QR Code",
+      "Incident Reporting"
+    ]
+  },
+  {
+    "id": "proj-9",
+    "name": "استضافة تطبيقات FastAPI على Hugging Face Spaces",
+    "description": "تهيئة حاويات Docker وواجهات Gradio لتشغيل واجهات برمجة التطبيقات السريعة FastAPI مجاناً على السحابة.",
+    "translations": {
+      "en": {
+        "name": "Hosting FastAPI Apps on Hugging Face Spaces",
+        "description": "Configuring Docker containers and Gradio interfaces to run FastAPI services on free cloud spaces."
+      },
+      "ur": {
+        "name": "Hugging Face Spaces پر FastAPI ایپس کی ہوسٹنگ",
+        "description": "کلاؤڈ اسپیسز پر FastAPI سروسز چلانے کے لیے Docker کنٹینرز اور Gradio انٹرفیس کی ترتیب۔"
+      }
+    },
+    "status": "قيد التطوير",
+    "progress": 60,
+    "category": "الأتمتة والسحابة",
+    "source": "Hugging Face",
+    "tags": [
+      "FastAPI",
+      "Docker",
+      "Gradio"
+    ]
+  },
+  {
+    "id": "proj-10",
+    "name": "أتمتة سير العمل عبر n8n و Docker السحابي",
+    "description": "بنية تحتية ذاتية الاستضافة (Self-hosted n8n) لربط الخدمات عبر Webhooks وتنفيذ مهام الأتمتة المجدولة باستقرار عالٍ.",
+    "translations": {
+      "en": {
+        "name": "Workflow Automation with n8n & Cloud Docker",
+        "description": "Self-hosted n8n infrastructure connecting services via Webhooks for reliable scheduled automations."
+      },
+      "ur": {
+        "name": "n8n اور کلاؤڈ Docker کے ذریعے ورک فلو آٹومیشن",
+        "description": "ویب ہکس کے ذریعے سروسز جوڑنے اور طے شدہ آٹومیشن کے لیے سیلف ہوسٹڈ n8n انفراسٹرکچر۔"
+      }
+    },
+    "status": "مكتمل",
+    "progress": 95,
+    "category": "الأتمتة والسحابة",
+    "source": "Docker & Webhooks",
+    "tags": [
+      "n8n",
+      "Docker",
+      "Webhooks"
+    ]
+  },
+  {
+    "id": "proj-11",
+    "name": "نظام مراقبة وتحليل أسواق العملات الرقمية",
+    "description": "مراقب لحظي لدفتر الأوامر (Order Book) وعقود الفيوتشر والسبوت عبر واجهة Binance API لاكتشاف السيولة.",
+    "translations": {
+      "en": {
+        "name": "Crypto Market Order Book & Liquidity Monitor",
+        "description": "Real-time monitor for Order Book, Futures, and Spot markets via Binance API to detect liquidity shifts."
+      },
+      "ur": {
+        "name": "کرپٹو مارکیٹ آرڈر بک اور لیکویڈیٹی مانیٹر",
+        "description": "لیکویڈیٹی جانچنے کے لیے Binance API کے ذریعے آرڈر بک، فیوچرز اور اسپاٹ مارکیٹ کا لائیو مانیٹر۔"
+      }
+    },
+    "status": "قيد التطوير",
+    "progress": 55,
+    "category": "الأتمتة والسحابة",
+    "source": "Trading Tools",
+    "tags": [
+      "Binance API",
+      "Order Book",
+      "Futures & Spot"
+    ]
+  },
+  {
+    "id": "proj-12",
+    "name": "مولد السير الذاتية ثنائية اللغة عبر Termux",
+    "description": "أداة سطر أوامر تعمل على بيئة Android Termux لتوليد سير ذاتية PDF احترافية بالعربية والإنجليزية باستخدام WeasyPrint و PyPDF.",
+    "translations": {
+      "en": {
+        "name": "Bilingual Resume Generator via Termux",
+        "description": "CLI tool running in Android Termux to generate bilingual Arabic/English PDF resumes using WeasyPrint and PyPDF."
+      },
+      "ur": {
+        "name": "Termux کے ذریعے دو لسانی سی وی جنریٹر",
+        "description": "WeasyPrint اور PyPDF کے ذریعے عربی و انگریزی PDF ریزیومے بنانے والا Termux کمانڈ لائن ٹول۔"
+      }
+    },
+    "status": "مكتمل",
+    "progress": 100,
+    "category": "الأتمتة والسحابة",
+    "source": "Termux / Linux",
+    "tags": [
+      "Termux",
+      "WeasyPrint",
+      "PyPDF"
+    ]
+  },
+  {
+    "id": "proj-13",
+    "name": "بيئة النماذج المحلية على Android و PC",
+    "description": "تشغيل وتحسين نماذج اللغة الكبيرة محلياً بدون إنترنت باستخدام LiteRT و llama.cpp و Ollama و OpenClaw.",
+    "translations": {
+      "en": {
+        "name": "Local LLM Runtime for Android & PC",
+        "description": "Running and optimizing local language models offline using LiteRT, llama.cpp, Ollama, and OpenClaw."
+      },
+      "ur": {
+        "name": "اینڈرائیڈ اور پی سی کے لیے لوکل LLM ماحول",
+        "description": "LiteRT، llama.cpp، Ollama اور OpenClaw کے ذریعے آف لائن لینگویج ماڈلز چلانے کا نظام۔"
+      }
+    },
+    "status": "قيد التطوير",
+    "progress": 80,
+    "category": "الذكاء الاصطناعي وAgents",
+    "source": "Local AI Lab",
+    "tags": [
+      "llama.cpp",
+      "Ollama",
+      "LiteRT",
+      "OpenClaw"
+    ]
+  },
+  {
+    "id": "proj-14",
+    "name": "دفاتر تجارب Google Colab ومساحة عمل LLM",
+    "description": "سلسلة دفاتر تجريبية (Untitled3.ipynb / Untitled4.ipynb) لاختبار النماذج اللغوية ومعالجة البيانات السحابية.",
+    "translations": {
+      "en": {
+        "name": "Google Colab Experiment Notebooks & LLM Lab",
+        "description": "Experimental notebooks (Untitled3.ipynb / Untitled4.ipynb) for testing LLMs and cloud data workflows."
+      },
+      "ur": {
+        "name": "گوگل کولیب تجرباتی نوٹ بکس اور LLM لیب",
+        "description": "لینگویج ماڈلز اور کلاؤڈ ڈیٹا کی جانچ کے لیے تجرباتی نوٹ بکس (Untitled3.ipynb / Untitled4.ipynb)۔"
+      }
+    },
+    "status": "قيد الاستكشاف",
+    "progress": 40,
+    "category": "الذكاء الاصطناعي وAgents",
+    "source": "Google Drive",
+    "tags": [
+      "Jupyter",
+      "Google Colab",
+      "LLM Experiments"
+    ]
+  }
+]
