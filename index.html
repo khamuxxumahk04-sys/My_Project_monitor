@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="لوحة تحكم ثلاثية اللغات (عربي/إنجليزي/اردو) لتتبع مشاريع بدر العبدلاوي (شخمان) البرمجية والأتمتة — مؤشرات، رسوم بيانية، وإدارة كاملة للمشاريع محلياً.">
-    <meta name="theme-color" content="#060d1f">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060d1f'/%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 5 5 10l11 5 11-5-11-5z'/%3E%3Cpath d='m5 16 11 5 11-5'/%3E%3Cpath d='m5 22 11 5 11-5'/%3E%3C/g%3E%3C/svg%3E">
+    <meta name="theme-color" content="#16161e">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1b26'/%3E%3Cg fill='none' stroke='%237aa2f7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 5 5 10l11 5 11-5-11-5z'/%3E%3Cpath d='m5 16 11 5 11-5'/%3E%3Cpath d='m5 22 11 5 11-5'/%3E%3C/g%3E%3C/svg%3E">
     <title id="pageTitle">لوحة تحكم المشاريع | بدر (شخمان)</title>
     <!-- تحميل خطوط Cairo و Noto Nastaliq Urdu و Inter و JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,27 +29,29 @@
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
+                        /* لوحة ألوان طوكيو ليلية + أزرق نيون — Tokyo Night palette + neon blue
+                           (الأسماء الداخلية محفوظة كما هي — فقط القيم تغيّرت) */
                         navy: {
-                            950: '#060d1f',
-                            900: '#0b1633',
-                            850: '#102047',
+                            950: '#16161e',
+                            900: '#1a1b26',
+                            850: '#292e42',
                         },
                         roseDark: {
-                            950: '#2a0818',
-                            900: '#5c1638',
-                            800: '#8b2252',
-                            500: '#d44d84',
-                            300: '#f48fb1',
+                            950: '#1c1833',
+                            900: '#2d2354',
+                            800: '#443570',
+                            500: '#bb9af7',
+                            300: '#d2b6ff',
                         },
                         goldBlack: {
-                            950: '#09090b',
-                            900: '#121216',
-                            800: '#1c1917',
+                            950: '#13131c',
+                            900: '#1f2335',
+                            800: '#24283b',
                         },
                         gold: {
-                            400: '#f3d27a',
-                            500: '#d4af37',
-                            600: '#b48e24',
+                            400: '#2ac3de',
+                            500: '#7aa2f7',
+                            600: '#3d59a1',
                         }
                     }
                 }
@@ -58,14 +60,14 @@
     </script>
     <style>
         body {
-            background-color: #060d1f;
+            background-color: #16161e;
             background-image:
-                radial-gradient(at 8% 5%, rgba(11, 22, 51, 0.95) 0px, transparent 55%),
-                radial-gradient(at 92% 10%, rgba(92, 22, 56, 0.36) 0px, transparent 52%),
-                radial-gradient(at 50% 95%, rgba(212, 175, 55, 0.12) 0px, transparent 55%),
-                linear-gradient(180deg, #060d1f 0%, #09090b 100%);
+                radial-gradient(at 8% 5%, rgba(41, 46, 66, 0.95) 0px, transparent 55%),
+                radial-gradient(at 92% 10%, rgba(122, 162, 247, 0.15) 0px, transparent 52%),
+                radial-gradient(at 50% 95%, rgba(187, 154, 247, 0.11) 0px, transparent 55%),
+                linear-gradient(180deg, #16161e 0%, #13131c 100%);
             background-attachment: fixed;
-            color: #f8fafc;
+            color: #c0caf5;
         }
         body.lang-ur {
             font-family: 'Noto Nastaliq Urdu', 'Cairo', sans-serif;
@@ -75,18 +77,18 @@
             font-family: 'Inter', 'Cairo', sans-serif;
         }
         .glass-card {
-            background: linear-gradient(145deg, rgba(11, 22, 51, 0.78), rgba(18, 18, 22, 0.86));
+            background: linear-gradient(145deg, rgba(31, 35, 53, 0.82), rgba(22, 22, 30, 0.88));
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(212, 175, 55, 0.18);
+            border: 1px solid rgba(122, 162, 247, 0.22);
             box-shadow: 0 10px 34px 0 rgba(0, 0, 0, 0.48);
         }
         .glass-card:hover {
-            border-color: rgba(212, 77, 132, 0.45);
-            box-shadow: 0 12px 36px -4px rgba(139, 34, 82, 0.25), 0 0 0 1px rgba(212, 175, 55, 0.22);
+            border-color: rgba(42, 195, 222, 0.55);
+            box-shadow: 0 12px 36px -4px rgba(122, 162, 247, 0.30), 0 0 0 1px rgba(42, 195, 222, 0.25);
         }
         .gold-border-accent {
-            border-color: rgba(212, 175, 55, 0.35);
+            border-color: rgba(122, 162, 247, 0.40);
         }
         /* شريط تمرير مخصص */
         ::-webkit-scrollbar {
@@ -94,14 +96,14 @@
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #09090b;
+            background: #13131c;
         }
         ::-webkit-scrollbar-thumb {
-            background: #5c1638;
+            background: #2d2354;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #d4af37;
+            background: #7aa2f7;
         }
         /* تخصيص شريط السحب لنسبة الإنجاز */
         input[type="range"] {
@@ -113,19 +115,19 @@
         input[type="range"]::-webkit-slider-runnable-track {
             height: 6px;
             border-radius: 999px;
-            background: rgba(18, 18, 22, 0.95);
-            border: 1px solid rgba(212, 175, 55, 0.22);
+            background: rgba(19, 19, 28, 0.95);
+            border: 1px solid rgba(42, 195, 222, 0.25);
         }
         input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
             margin-top: -5px;
-            background: linear-gradient(135deg, #f3d27a, #d44d84);
+            background: linear-gradient(135deg, #2ac3de, #bb9af7);
             height: 16px;
             width: 16px;
             border-radius: 50%;
-            border: 2px solid #09090b;
-            box-shadow: 0 0 10px rgba(212, 175, 55, 0.65);
+            border: 2px solid #13131c;
+            box-shadow: 0 0 10px rgba(42, 195, 222, 0.70);
             transition: transform 0.15s ease;
         }
         input[type="range"]::-webkit-slider-thumb:hover {
@@ -136,7 +138,7 @@
 <body class="min-h-screen antialiased selection:bg-roseDark-800/60 selection:text-gold-400">
 
     <noscript>
-        <div style="background:#5c1638;color:#f8fafc;padding:12px 16px;text-align:center;font-size:14px;">
+        <div style="background:#2d2354;color:#c0caf5;padding:12px 16px;text-align:center;font-size:14px;">
             هذه اللوحة تتطلب تفعيل JavaScript في المتصفح • This dashboard requires JavaScript • اس ڈیش بورڈ کے لیے JavaScript فعال کریں
         </div>
     </noscript>
@@ -1579,7 +1581,7 @@
                 return Math.round(items.reduce((sum, item) => sum + Number(item.progress), 0) / items.length);
             });
 
-            Chart.defaults.color = '#e2e8f0';
+            Chart.defaults.color = '#a9b1d6';
             Chart.defaults.font.family = currentLang === 'ur'
                 ? "'Noto Nastaliq Urdu', 'Cairo', sans-serif"
                 : currentLang === 'en'
@@ -1587,16 +1589,16 @@
                     : "'Cairo', 'Inter', sans-serif";
 
             const paletteBg = [
-                'rgba(212, 77, 132, 0.85)',
-                'rgba(212, 175, 55, 0.85)',
-                'rgba(139, 34, 82, 0.88)',
-                'rgba(243, 210, 122, 0.82)'
+                'rgba(122, 162, 247, 0.85)',
+                'rgba(42, 195, 222, 0.85)',
+                'rgba(187, 154, 247, 0.88)',
+                'rgba(158, 206, 106, 0.82)'
             ];
             const paletteBorder = [
-                '#f48fb1',
-                '#f3d27a',
-                '#d44d84',
-                '#d4af37'
+                '#d2b6ff',
+                '#2ac3de',
+                '#bb9af7',
+                '#7aa2f7'
             ];
 
             // 1. الرسم الدائري لتوزيع المشاريع
@@ -1610,7 +1612,7 @@
                     datasets: [{
                         data: counts,
                         backgroundColor: paletteBg,
-                        borderColor: '#09090b',
+                        borderColor: '#13131c',
                         borderWidth: 3,
                         hoverOffset: 6
                     }]
@@ -1625,7 +1627,7 @@
                             labels: {
                                 boxWidth: 12,
                                 padding: 12,
-                                color: '#f8fafc',
+                                color: '#c0caf5',
                                 font: { size: 11, weight: '600' }
                             }
                         }
@@ -1659,12 +1661,12 @@
                         x: {
                             min: 0,
                             max: 100,
-                            grid: { color: 'rgba(212, 175, 55, 0.12)' },
-                            ticks: { color: '#f3d27a', callback: val => val + '%' }
+                            grid: { color: 'rgba(122, 162, 247, 0.14)' },
+                            ticks: { color: '#2ac3de', callback: val => val + '%' }
                         },
                         y: {
                             grid: { display: false },
-                            ticks: { font: { size: 11, weight: '600' }, color: '#f8fafc' }
+                            ticks: { font: { size: 11, weight: '600' }, color: '#c0caf5' }
                         }
                     },
                     plugins: {
